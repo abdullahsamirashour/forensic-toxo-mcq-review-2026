@@ -60,6 +60,8 @@ body {
 .btn-red { background: var(--red-bg); border-color: var(--red); color: var(--red); }
 .btn-amber { background: var(--amber-bg); border-color: var(--amber); color: var(--amber); }
 .btn-purple { background: var(--purple-bg); border-color: var(--purple); color: var(--purple); }
+.btn-src { background: var(--card); border-color: #93c5fd; color: var(--accent2); }
+.btn-src:hover { background: rgba(37,99,235,0.08); border-color: var(--accent); }
 
 .wrap { max-width: 1160px; margin: 0 auto; padding: 14px 14px 36px; }
 
@@ -71,9 +73,7 @@ body {
 .prog-bar { height: 7px; background: var(--bg3); border-radius: 99px; overflow: hidden; }
 .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); transition: width .25s; }
 
-.filters {
-  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px;
-}
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
 .seg { display: inline-flex; background: var(--bg2); border: 1px solid var(--border); border-radius: 9px; padding: 3px; gap: 3px; }
 .seg button {
   border: none; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700;
@@ -91,10 +91,7 @@ select, .search-inp {
   border-radius: 8px; border: 1px solid var(--border);
 }
 
-.badge {
-  display: inline-flex; align-items: center; gap: 4px; padding: 2.5px 8px;
-  border-radius: 99px; font-size: 11.5px; font-weight: 800;
-}
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2.5px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 800; }
 .b-green { background: var(--green-bg); color: var(--green); }
 .b-red { background: var(--red-bg); color: var(--red); }
 .b-amber { background: var(--amber-bg); color: var(--amber); }
@@ -158,15 +155,15 @@ select, .search-inp {
   box-shadow: 0 8px 28px rgba(15,23,42,0.16);
 }
 
-/* Slide-Over Drawer (Book / Lecture / Source Text) */
+/* Slide-Over Drawer */
 .drawer-backdrop {
-  position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,0.55);
+  position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,0.58);
   display: none; justify-content: flex-end;
 }
 .drawer-backdrop.open { display: flex; }
 .drawer {
-  width: min(760px, 100vw); height: 100vh; background: var(--card);
-  display: flex; flex-direction: column; box-shadow: -8px 0 32px rgba(0,0,0,0.25);
+  width: min(800px, 100vw); height: 100vh; background: var(--card);
+  display: flex; flex-direction: column; box-shadow: -8px 0 32px rgba(0,0,0,0.28);
 }
 .drawer-head {
   padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--bg2);
@@ -183,18 +180,59 @@ select, .search-inp {
   border-radius: 7px; padding: 6px 10px; font-size: 12.5px; color: var(--text);
 }
 
-/* Formatted Book & Lecture Cards */
-.md-view { padding: 16px 20px; font-size: 14px; line-height: 1.7; }
-.md-view h1, .md-view h2, .md-view h3 { margin: 14px 0 7px; }
-.md-view table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
-.md-view th, .md-view td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
-.md-view th { background: var(--bg2); }
-.page-anchor {
-  margin: 14px 0 8px; padding: 5px 10px; border-radius: 7px;
-  background: var(--bg3); font-size: 12px; font-weight: 800; color: var(--accent2);
+/* Clean Digital Textbook Book Reader */
+.book-view { padding: 16px 22px 32px; font-size: 14.5px; line-height: 1.75; color: var(--text); }
+.book-view h1 { font-size: 19px; color: var(--accent2); border-bottom: 2px solid var(--border); padding-bottom: 6px; margin: 12px 0 10px; }
+.book-view h2 { font-size: 16.5px; color: var(--accent2); margin: 18px 0 8px; padding: 5px 10px; background: var(--bg2); border-left: 4px solid var(--accent); border-radius: 6px; }
+.book-view h3 { font-size: 15px; color: var(--text); margin: 14px 0 6px; border-bottom: 1px dashed var(--border); padding-bottom: 3px; }
+.book-view h4 { font-size: 14px; color: var(--muted); margin: 10px 0 4px; }
+.book-view ul, .book-view ol { margin: 6px 0 12px; padding-left: 22px; }
+.book-view li { margin-bottom: 5px; }
+.book-view table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; border-radius: 8px; overflow: hidden; }
+.book-view th, .book-view td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+.book-view th { background: var(--bg3); font-weight: 800; color: var(--text); }
+.book-view tr:nth-child(even) td { background: var(--bg2); }
+.book-fig-pill {
+  display: inline-flex; align-items: center; gap: 6px; margin: 6px 0;
+  padding: 5px 11px; border-radius: 8px; background: var(--bg2);
+  border: 1px dashed var(--border); font-size: 12.5px; color: var(--muted);
 }
-.page-anchor.pulse { background: var(--amber-bg); color: var(--amber); border: 1.5px solid var(--amber); }
+.book-callout {
+  margin: 10px 0; padding: 10px 14px; border-radius: 9px; font-size: 13.5px; line-height: 1.65;
+  background: var(--amber-bg); border-left: 4px solid var(--amber);
+}
+.book-callout.info { background: var(--cyan-bg); border-left-color: var(--cyan); }
+.book-callout.ok { background: var(--green-bg); border-left-color: var(--green); }
+.page-anchor {
+  margin: 16px 0 10px; padding: 6px 12px; border-radius: 8px;
+  background: var(--bg3); font-size: 12px; font-weight: 800; color: var(--accent2);
+  display: flex; align-items: center; gap: 6px;
+}
+.page-anchor.pulse { background: var(--amber-bg); color: var(--amber); border: 2px solid var(--amber); box-shadow: 0 0 0 3px rgba(245,158,11,0.16); }
 
+/* Scanned PDF Source Page Viewer */
+.pdf-pages-wrap { padding: 14px 16px 28px; display: flex; flex-direction: column; gap: 14px; background: var(--bg2); min-height: 100%; }
+.pdf-page-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+.pdf-page-head {
+  padding: 8px 14px; background: var(--bg3); border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800;
+}
+.pdf-page-card img { width: 100%; display: block; cursor: zoom-in; background: #fff; }
+
+/* Formatted Telegram Poll Cards */
+.poll-list { padding: 14px 16px 28px; display: flex; flex-direction: column; gap: 10px; }
+.poll-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 11px 14px; font-size: 13.5px; line-height: 1.6;
+}
+.poll-card.matched {
+  border: 2px solid #f59e0b; border-left: 5px solid #d97706;
+  background: rgba(245,158,11,0.11); box-shadow: 0 0 0 3px rgba(245,158,11,0.14);
+}
+.poll-head { font-size: 12px; font-weight: 800; color: var(--accent2); margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; }
+.poll-ans { margin-top: 6px; padding: 5px 9px; border-radius: 7px; background: var(--green-bg); color: var(--green); font-weight: 700; font-size: 13px; }
+
+/* Formatted RTL Lecture Cards */
 .lec-wrap { padding: 14px 16px 28px; display: flex; flex-direction: column; gap: 12px; }
 .lec-q-ctx { background: var(--bg3); border: 1px solid var(--border); border-left: 4px solid var(--accent2); border-radius: 10px; padding: 10px 14px; font-size: 13px; }
 .lec-verdict-box { background: var(--purple-bg); border: 1.5px solid var(--purple); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; line-height: 1.65; }
@@ -218,13 +256,18 @@ select, .search-inp {
 .lec-kw-bar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 6px; }
 .lec-kw-chip { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); cursor: pointer; }
 
-.src-jump-hit { background: rgba(245,158,11,0.20); border: 2px solid #f59e0b; border-left: 5px solid #d97706; border-radius: 9px; padding: 10px 12px; margin: 10px 0; }
-.src-jump-tag { display: inline-block; font-size: 11px; font-weight: 800; background: #f59e0b; color: #000; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
+/* Fullscreen Image Zoom Lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 250; background: rgba(0,0,0,0.88);
+  display: none; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 96vw; max-height: 94vh; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
 
 .toast {
   position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
   background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px;
-  font-size: 13px; font-weight: 700; display: none; z-index: 200;
+  font-size: 13px; font-weight: 700; display: none; z-index: 300;
   box-shadow: 0 6px 20px rgba(0,0,0,0.28);
 }
 </style>
@@ -236,7 +279,7 @@ select, .search-inp {
     <span style="font-size:22px">🩺</span>
     <div>
       <h1>MCQ Problem Review — Forensic &amp; Toxicology 2026</h1>
-      <div class="sub">Zero-Clutter Edition • Only the 80 Problematic MCQs (43 Forensic + 37 Toxo) • 2026 Books &amp; Lectures Built-in</div>
+      <div class="sub">Zero-Clutter Edition • 80 Problematic MCQs (43 Forensic + 37 Toxo) • Original Source Pages + 2026 Books + 2026 Lectures Built-in</div>
     </div>
   </div>
   <div class="top-actions">
@@ -251,7 +294,7 @@ select, .search-inp {
   <div class="prog-strip">
     <div class="prog-top">
       <div id="progStats" style="font-size:13.5px;font-weight:800"></div>
-      <div style="font-size:12px;color:var(--muted)">Shortcuts: <code>←/→</code> Nav • <code>A</code> Approve &amp; Next • <code>F</code> Flag • Saved automatically in browser</div>
+      <div style="font-size:12px;color:var(--muted)">Shortcuts: <code>←/→</code> Nav • <code>A</code> Approve &amp; Next • <code>F</code> Flag • Saved automatically</div>
     </div>
     <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
 
@@ -296,6 +339,11 @@ select, .search-inp {
   </div>
 </div>
 
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightboxImg" src="" alt="Zoomed source page" />
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="data.js"></script>
@@ -331,21 +379,35 @@ function cleanSourceAnswer(ans) {
     .replace(/\n?---+\s*$/g, "")
     .trim();
 }
+function formatInlineMd(s, highlightKw = "") {
+  let out = esc(String(s || ""));
+  out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+  out = out.replace(/\*\*\*([\s\S]*?)\*\*\*/g, "<strong><em>$1</em></strong>");
+  out = out.replace(/\*\*([\s\S]*?)\*\*/g, "<strong>$1</strong>");
+  out = out.replace(/(^|[\s(>])\*([^*\n]+)\*(?=[\s).,;:!?<]|$)/g, "$1<em>$2</em>");
+  // Clean any stray orphan leading/trailing asterisks left by OCR italics
+  out = out.replace(/^\*{1,3}\s*/, "").replace(/\s*\*{2,3}$/, "");
+  if (highlightKw && highlightKw.length >= 2) {
+    try {
+      const re = new RegExp("(" + highlightKw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+      out = out.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, t) => tag ? tag : t.replace(re, '<mark class="lec-kw">$1</mark>'));
+    } catch(e){}
+  }
+  return out;
+}
 function renderRich(s) {
   if (!s || !String(s).trim()) return "";
-  let out = esc(String(s).replace(/\r/g, "").trim());
-  out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
-  out = out.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
-  out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-  out = out.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>");
-  out = out.replace(/\n/g, "<br>");
-  return out;
+  return formatInlineMd(String(s).replace(/\r/g, "").trim()).replace(/\n/g, "<br>");
 }
 function toast(msg) {
   const t = document.getElementById("toast");
   t.textContent = msg; t.style.display = "block";
   clearTimeout(window._tt);
   window._tt = setTimeout(() => t.style.display = "none", 2200);
+}
+function zoomImg(src) {
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightbox").classList.add("open");
 }
 function toggleTheme() {
   const nxt = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -371,7 +433,7 @@ function getCardState(c) {
   return { status: (r1 && r1.status) || (r2 && r2.status) || "", note: (r1 && r1.note) || (r2 && r2.note) || "" };
 }
 
-/* Option Highlighting (Zero False Greens + Dual Printed/Handwritten Support) */
+/* Option Highlighting */
 function extractLetter(ans) {
   const s = String(ans || "").trim();
   if (!s) return null;
@@ -470,12 +532,19 @@ function parseBookPills(refStr, fallbackChap) {
   return pills.map(p => `<button class="btn btn-sm" onclick="openBook('${p.key}','${p.page}',${p.isPdf})">📖 ${esc(p.label)}</button>`).join(" ");
 }
 
-/* Source Pills */
+/* Clickable Source Pills (100% Clickable: Scanned PDF Pages, Formatted Telegram Polls, Direct TG Links!) */
+const _SRC_REG = [];
 function renderSourcePills(sources, qObj) {
   if (!sources || !sources.length) return "";
   return sources.map(s => {
-    if (s.url) return `<a class="btn btn-sm" href="${esc(s.url)}" target="_blank">✈️ ${esc(s.label)}</a>`;
-    if (s.txt_key) return `<button class="btn btn-sm" onclick="openSrcText(${JSON.stringify(s.txt_key).replace(/"/g,'&quot;')},'${qObj.id}')">📝 ${esc(s.label)}</button>`;
+    if (s.url) return `<a class="btn btn-sm btn-src" href="${esc(s.url)}" target="_blank" title="Open Telegram post">✈️ ${esc(s.label)}</a>`;
+    if (s.txt_key) return `<button class="btn btn-sm btn-src" onclick="openSrcText(${JSON.stringify(s.txt_key).replace(/"/g,'&quot;')},'${qObj.id}')" title="Open formatted Telegram poll &amp; auto-jump">📝 ${esc(s.label)}</button>`;
+    if (s.page_imgs && s.page_imgs.length) {
+      const idx = _SRC_REG.length;
+      _SRC_REG.push({ s, qid: qObj.id, source_num: qObj.source_num || "" });
+      const extraTag = s.page_imgs.length > 1 ? ` (+${s.page_imgs.length - 1} key p.)` : "";
+      return `<button class="btn btn-sm btn-src" onclick="openPdfPages(${idx})" title="View original scanned PDF page (works on mobile &amp; desktop)">📄 ${esc(s.label)}${extraTag}</button>`;
+    }
     return `<span class="badge b-gray">📄 ${esc(s.label)}</span>`;
   }).join(" ");
 }
@@ -557,6 +626,7 @@ function renderSideBox(side, label, pairBookAns, isSingle = false) {
 }
 
 function render() {
+  _SRC_REG.length = 0;
   const pool = getPool();
   document.getElementById("cntAll").textContent = pool.length;
   document.getElementById("cntFor").textContent = pool.filter(c => c.subj === "Forensic").length;
@@ -662,79 +732,107 @@ function render() {
     </div>`;
 }
 
-function navCard(delta) {
-  CUR_IDX += delta;
-  render();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
+function navCard(delta) { CUR_IDX += delta; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function actCard(status, autoNext) {
-  const list = getFiltered();
-  const c = list[CUR_IDX];
-  if (!c) return;
+  const list = getFiltered(); const c = list[CUR_IDX]; if (!c) return;
   if (autoNext) {
     setReview(c.primary_id, status, undefined, true);
     if (c.peer_id) setReview(c.peer_id, status, undefined, true);
     if (document.getElementById("fState").value !== "pending") CUR_IDX++;
-    render();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    render(); window.scrollTo({ top: 0, behavior: "smooth" });
     toast(`${c.primary_id} → ${status} • Next`);
   } else {
-    const cur = getCardState(c).status;
-    const nxt = (cur === status) ? "" : status;
+    const cur = getCardState(c).status; const nxt = (cur === status) ? "" : status;
     setReview(c.primary_id, nxt, undefined, true);
     if (c.peer_id && REVIEWS[c.peer_id]) setReview(c.peer_id, nxt, undefined, true);
     render();
-    if (nxt === "flagged") {
-      setTimeout(() => document.getElementById("cardNoteInp")?.focus(), 40);
-    }
+    if (nxt === "flagged") setTimeout(() => document.getElementById("cardNoteInp")?.focus(), 40);
     toast(nxt ? `${c.primary_id} marked ${nxt}` : `Cleared ${c.primary_id}`);
   }
 }
-
 function saveCardNote(val) {
-  const list = getFiltered();
-  const c = list[CUR_IDX];
-  if (!c) return;
-  setReview(c.primary_id, undefined, val);
-  toast(`Saved note on ${c.primary_id}`);
+  const list = getFiltered(); const c = list[CUR_IDX]; if (!c) return;
+  setReview(c.primary_id, undefined, val); toast(`Saved note on ${c.primary_id}`);
 }
 
-/* ==================== DRAWER: BOOK + FORMATTED LECTURE + SOURCE TEXT ==================== */
+/* ==================== DRAWER 1: SCANNED ORIGINAL PDF PAGES ==================== */
 function closeDrawer() { document.getElementById("drawer").classList.remove("open"); }
 
-function renderMarkdown(md) {
+function openPdfPages(idx) {
+  const item = _SRC_REG[idx];
+  if (!item || !item.s.page_imgs.length) return;
+  const { s, qid, source_num } = item;
+  document.getElementById("drawerTitle").textContent = `📄 Source Scan: ${s.label}`;
+  const body = document.getElementById("drawerBody");
+  body.innerHTML = `
+    <div class="src-toolbar">
+      <span style="font-size:12.5px;font-weight:700;color:var(--text)">
+        🎯 ${esc(qid)}${source_num ? ` • ابحث عن رقم: <strong style="color:var(--accent2)">${esc(source_num)}</strong>` : ""}
+      </span>
+      <span style="font-size:11.5px;color:var(--muted)">اضغط على الصفحة للتكبير 🔍</span>
+    </div>
+    <div class="pdf-pages-wrap">
+      ${s.page_imgs.map(pi => `
+        <div class="pdf-page-card">
+          <div class="pdf-page-head">
+            <span>📄 ${esc(s.name)} — Page ${pi.page}</span>
+            <span class="badge ${pi.tag.includes('Key')?'b-amber':'b-blue'}">${esc(pi.tag)}</span>
+          </div>
+          <img src="${esc(pi.img)}" alt="Page ${pi.page}" loading="lazy" onclick="zoomImg('${esc(pi.img)}')" />
+        </div>
+      `).join("")}
+    </div>`;
+  body.scrollTop = 0;
+  document.getElementById("drawer").classList.add("open");
+}
+
+/* ==================== DRAWER 2: DIGITAL TEXTBOOK 2026 BOOK READER ==================== */
+let _CUR_BOOK = null;
+function renderBookMd(md, kw = "") {
   const lines = String(md || "").replace(/\r/g, "").split("\n");
   let html = "", i = 0;
-  const inl = (t) => esc(t).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<em>$1</em>");
   while (i < lines.length) {
     const tr = lines[i].trim();
     const pm = tr.match(/^<!--\s*PAGE:\s*pdf=(\d+)\s*\|\s*printed=([^\s>]+)\s*-->$/);
     if (pm) { html += `<div class="page-anchor" data-pdf="${pm[1]}" data-printed="${pm[2]}">📄 Printed p. ${esc(pm[2])} (PDF p. ${pm[1]})</div>`; i++; continue; }
+    const fm = tr.match(/^<!--\s*FIG:\s*(.+?)\s*-->$/);
+    if (fm) { html += `<div class="book-fig-pill">🖼️ <span>${esc(fm[1])}</span></div>`; i++; continue; }
     if (!tr || tr.startsWith("<!--")) { i++; continue; }
-    if (tr === "---") { html += "<hr style='border:0;border-top:1px solid var(--border);margin:12px 0'>"; i++; continue; }
+    if (tr === "---") { html += "<hr style='border:0;border-top:1px solid var(--border);margin:14px 0'>"; i++; continue; }
+    if (tr.startsWith("```")) {
+      const cl = []; i++;
+      while (i < lines.length && !lines[i].trim().startsWith("```")) { cl.push(lines[i]); i++; }
+      i++; continue; // skip raw mermaid code blocks for clean reading
+    }
     const hm = tr.match(/^(#{1,4})\s+(.+)$/);
-    if (hm) { const lv = Math.min(4, hm[1].length); html += `<h${lv}>${inl(hm[2])}</h${lv}>`; i++; continue; }
+    if (hm) { const lv = Math.min(4, hm[1].length); html += `<h${lv}>${formatInlineMd(hm[2], kw)}</h${lv}>`; i++; continue; }
     if (tr.startsWith("|") && i + 1 < lines.length && /^\|[\s:\-\|]+\|/.test(lines[i+1].trim())) {
-      const ths = tr.split("|").slice(1,-1).map(c => `<th>${inl(c.trim())}</th>`).join("");
+      const ths = tr.split("|").slice(1,-1).map(c => `<th>${formatInlineMd(c.trim(), kw)}</th>`).join("");
       i += 2; let rows = "";
       while (i < lines.length && lines[i].trim().startsWith("|")) {
-        rows += "<tr>" + lines[i].trim().split("|").slice(1,-1).map(c => `<td>${inl(c.trim())}</td>`).join("") + "</tr>";
+        rows += "<tr>" + lines[i].trim().split("|").slice(1,-1).map(c => `<td>${formatInlineMd(c.trim(), kw)}</td>`).join("") + "</tr>";
         i++;
       }
-      html += `<table><thead><tr>${ths}</tr></thead><tbody>${rows}</tbody></table>`; continue;
+      html += `<div style="overflow-x:auto"><table><thead><tr>${ths}</tr></thead><tbody>${rows}</tbody></table></div>`; continue;
     }
     if (/^[-*+]\s+/.test(tr)) {
       let li = "";
-      while (i < lines.length && /^[-*+]\s+/.test(lines[i].trim())) { li += `<li>${inl(lines[i].trim().replace(/^[-*+]\s+/,""))}</li>`; i++; }
+      while (i < lines.length && /^[-*+]\s+/.test(lines[i].trim())) { li += `<li>${formatInlineMd(lines[i].trim().replace(/^[-*+]\s+/,""), kw)}</li>`; i++; }
       html += `<ul>${li}</ul>`; continue;
+    }
+    if (/^\d+\.\s+/.test(tr)) {
+      let li = "";
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) { li += `<li>${formatInlineMd(lines[i].trim().replace(/^\d+\.\s+/,""), kw)}</li>`; i++; }
+      html += `<ol>${li}</ol>`; continue;
     }
     if (tr.startsWith(">")) {
       const ql = [];
-      while (i < lines.length && lines[i].trim().startsWith(">")) { ql.push(lines[i].trim().replace(/^>\s?/,"")); i++; }
-      html += `<div class="lec-quote">${inl(ql.join(" "))}</div>`; continue;
+      while (i < lines.length && lines[i].trim().startsWith(">")) { ql.push(lines[i].trim().replace(/^>\s?/,"").replace(/^\[!(?:NOTE|TIP|IMPORTANT|WARNING)\]\s*/i,"")); i++; }
+      const joined = ql.join(" ");
+      const cls = /errat|تعديل|warning|caution/i.test(joined) ? "" : (/note|tip/i.test(joined) ? "info" : "ok");
+      html += `<div class="book-callout ${cls}">${formatInlineMd(joined, kw)}</div>`; continue;
     }
-    html += `<p style="margin:6px 0">${inl(tr)}</p>`; i++;
+    html += `<p style="margin:6px 0">${formatInlineMd(tr, kw)}</p>`; i++;
   }
   return html;
 }
@@ -742,20 +840,41 @@ function renderMarkdown(md) {
 function openBook(key, page, isPdf) {
   const b = D.books[key];
   if (!b) { toast("Book chapter not bundled"); return; }
+  _CUR_BOOK = { b, page, isPdf };
   document.getElementById("drawerTitle").textContent = `📖 ${b.book_title} — ${b.title}`;
   const body = document.getElementById("drawerBody");
-  body.innerHTML = `<div class="md-view">${renderMarkdown(b.md)}</div>`;
+  body.innerHTML = `
+    <div class="src-toolbar">
+      ${page ? `<button class="btn btn-sm btn-primary" onclick="scrollBookAnchor()">🎯 Jump to p.${esc(page)}</button>` : ""}
+      <input type="text" id="bookFindInp" placeholder="🔍 ابحث بأي كلمة جوه شابتر الكتاب..." oninput="renderBookDrawerBody(this.value)" />
+    </div>
+    <div id="bookViewBody" class="book-view"></div>`;
+  renderBookDrawerBody("");
   document.getElementById("drawer").classList.add("open");
-  if (page) {
-    setTimeout(() => {
-      let t = isPdf ? body.querySelector(`.page-anchor[data-pdf="${page}"]`) : body.querySelector(`.page-anchor[data-printed="${page}"]`);
-      if (!t) t = body.querySelector(`.page-anchor[data-pdf="${page}"]`) || body.querySelector(`.page-anchor[data-printed="${page}"]`);
-      if (t) { t.classList.add("pulse"); t.scrollIntoView({ behavior: "smooth", block: "start" }); }
-    }, 60);
-  } else body.scrollTop = 0;
+  if (page) setTimeout(scrollBookAnchor, 70);
+  else body.scrollTop = 0;
+}
+function renderBookDrawerBody(kw) {
+  if (!_CUR_BOOK) return;
+  const el = document.getElementById("bookViewBody");
+  if (!el) return;
+  el.innerHTML = renderBookMd(_CUR_BOOK.b.md, kw.trim());
+  if (kw && kw.trim().length >= 2) {
+    const m = el.querySelector(".lec-kw");
+    if (m) m.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+function scrollBookAnchor() {
+  if (!_CUR_BOOK || !_CUR_BOOK.page) return;
+  const { page, isPdf } = _CUR_BOOK;
+  const body = document.getElementById("bookViewBody");
+  if (!body) return;
+  let t = isPdf ? body.querySelector(`.page-anchor[data-pdf="${page}"]`) : body.querySelector(`.page-anchor[data-printed="${page}"]`);
+  if (!t) t = body.querySelector(`.page-anchor[data-pdf="${page}"]`) || body.querySelector(`.page-anchor[data-printed="${page}"]`);
+  if (t) { t.classList.add("pulse"); t.scrollIntoView({ behavior: "smooth", block: "start" }); }
 }
 
-/* Formatted RTL Lecture Insights Reader */
+/* ==================== DRAWER 3: FORMATTED RTL LECTURE READER ==================== */
 const LEC_STOP = new Set(["which","following","about","except","correct","incorrect","false","true","from","with","that","this","have","been","were","when","what","where","most","common","case","male","female","years","year","patient","after","before","during","between","under","over","into","does","regarding","characterized","death","dead","body","found","cause","causes","used","seen","sign","signs","type","types","more","less","than","only","also","such","both","each","some","very","must","should","could","would","none","above","below","all"]);
 const LEC_SYN = {
   "hemorrhage":["haemorrhage","bleeding","نزيف"],"haemorrhage":["hemorrhage","bleeding","نزيف"],
@@ -793,7 +912,7 @@ function parseLecSecs(md, fn) {
   flush(); _LSEC_CACHE[fn] = secs; return secs;
 }
 function fmtLecInl(txt, kws) {
-  let out = esc(txt).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/g,"$1<em>$2</em>");
+  let out = formatInlineMd(txt);
   const ck = (kws || []).filter(k => k && k.length >= 3).sort((a,b) => b.length - a.length).slice(0, 12);
   if (ck.length) {
     try {
@@ -915,43 +1034,75 @@ function renderLecDrawerBody() {
   box.innerHTML = html;
 }
 
-/* Source Text Viewer w/ Auto-Jump */
+/* ==================== DRAWER 4: FORMATTED TELEGRAM POLL CARDS w/ AUTO-JUMP ==================== */
 function openSrcText(txtKey, qid) {
   const raw = D.source_texts[txtKey];
   if (!raw) { toast("Source text not bundled"); return; }
   const q = findQById(qid);
-  const lines = raw.replace(/\r/g,"").split("\n");
-  let bestIdx = -1, bestSc = -1;
-  if (q) {
-    const mP = String(q.source_num||"").match(/#(\d+)/);
-    const pRe = mP ? new RegExp("(?:#|poll\\s*#?)" + mP[1] + "\\b", "i") : null;
-    const sN = normTxt(q.stem);
-    const sW = [...new Set(sN.split(" ").filter(w => w.length >= 4 && !LEC_STOP.has(w)))];
-    const snip = sN.length >= 18 ? sN.slice(0, 36) : "";
+  const text = raw.replace(/\r/g, "");
+  document.getElementById("drawerTitle").textContent = `📝 Telegram Source: ${txtKey}`;
+  const body = document.getElementById("drawerBody");
+
+  // Split nicely into poll/question cards if structured with "### " headers
+  const hasPolls = /\n###\s+/.test(text);
+  const sN = q ? normTxt(q.stem) : "";
+  const sW = [...new Set(sN.split(" ").filter(w => w.length >= 4 && !LEC_STOP.has(w)))];
+  const mP = q ? String(q.source_num||"").match(/#(\d+)/) : null;
+  const pRe = mP ? new RegExp("(?:#|poll\\s*#?)" + mP[1] + "\\b", "i") : null;
+  const snip = sN.length >= 18 ? sN.slice(0, 36) : "";
+
+  if (hasPolls) {
+    const blocks = text.split(/\n(?=###\s+)/);
+    let bestI = -1, bestSc = -1;
+    blocks.forEach((blk, idx) => {
+      const bN = normTxt(blk);
+      let sc = 0;
+      if (pRe && pRe.test(blk)) sc += 1000;
+      if (snip && bN.includes(snip)) sc += 700;
+      for (const w of sW) if (bN.includes(w)) sc += 50;
+      if (sc > bestSc) { bestSc = sc; bestI = idx; }
+    });
+    const cardsHtml = blocks.map((blk, idx) => {
+      const lns = blk.trim().split("\n");
+      const head = lns[0].replace(/^###\s+/, "");
+      const isHit = (idx === bestI && bestSc >= 60);
+      const rest = lns.slice(1);
+      const ansLines = rest.filter(l => /^answer\s*:/i.test(l.trim()));
+      const bodyLines = rest.filter(l => !/^answer\s*:/i.test(l.trim()));
+      return `
+        <div class="poll-card ${isHit ? 'matched' : ''}" ${isHit ? 'id="srcHit"' : ''}>
+          <div class="poll-head">
+            <span>${isHit ? '🎯 ' : '💬 '}${esc(head)}</span>
+            ${isHit ? `<span class="badge b-amber">Matched ${esc(qid)}</span>` : ""}
+          </div>
+          <div>${bodyLines.map(l => formatInlineMd(l)).join("<br>")}</div>
+          ${ansLines.length ? `<div class="poll-ans">✅ ${esc(ansLines.join(" | "))}</div>` : ""}
+        </div>`;
+    }).join("");
+    body.innerHTML = `
+      <div class="src-toolbar">
+        ${bestI >= 0 ? `<button class="btn btn-sm btn-primary" onclick="document.getElementById('srcHit')?.scrollIntoView({behavior:'smooth',block:'center'})">🎯 Jump to Matched ${esc(qid)}</button>` : ""}
+        <span style="font-size:12px;color:var(--muted)">${blocks.length} items formatted from <code>${esc(txtKey)}</code></span>
+      </div>
+      <div class="poll-list">${cardsHtml}</div>`;
+  } else {
+    const lines = text.split("\n");
+    let bestIdx = -1, bestSc = -1;
     for (let i = 0; i < lines.length; i++) {
       const lnN = normTxt(lines[i]);
-      const wN = normTxt(lines.slice(i, Math.min(lines.length, i+6)).join(" "));
       let sc = 0;
-      if (pRe && pRe.test(lines[i])) sc += 1000;
       if (snip && lnN.includes(snip)) sc += 700;
-      for (const w of sW) { if (lnN.includes(w)) sc += 60; if (wN.includes(w)) sc += 25; }
+      for (const w of sW) if (lnN.includes(w)) sc += 60;
       if (sc > bestSc) { bestSc = sc; bestIdx = i; }
     }
+    body.innerHTML = `<div class="poll-list">` + lines.map((l, i) => {
+      if (!l.trim()) return "";
+      const isHit = (i === bestIdx && bestSc >= 60);
+      return `<div class="poll-card ${isHit ? 'matched' : ''}" ${isHit ? 'id="srcHit"' : ''}>${isHit ? `<div class="poll-head"><span class="badge b-amber">🎯 Matched ${esc(qid)}</span></div>` : ""}${formatInlineMd(l)}</div>`;
+    }).join("") + `</div>`;
   }
-  document.getElementById("drawerTitle").textContent = `📝 Source: ${txtKey}`;
-  const body = document.getElementById("drawerBody");
-  if (bestIdx >= 0 && bestSc >= 60) {
-    let s = bestIdx; while (s > 0 && bestIdx - s < 4 && lines[s-1].trim()) { s--; if (/^###\s/.test(lines[s].trim())) break; }
-    let e = bestIdx; while (e < lines.length - 1 && e - s < 14 && lines[e+1].trim() && !/^###\s/.test(lines[e+1].trim())) e++;
-    const before = lines.slice(0, s).join("\n"), hit = lines.slice(s, e+1).join("\n"), after = lines.slice(e+1).join("\n");
-    body.innerHTML = `<div style="padding:16px 20px">${before?`<pre style="white-space:pre-wrap;font-family:inherit;font-size:13px">${esc(before)}</pre>`:""}<div id="srcHit" class="src-jump-hit"><div class="src-jump-tag">🎯 Matched ${esc(qid)} • Line ${bestIdx+1}</div><pre style="white-space:pre-wrap;font-family:inherit;font-size:13.5px;margin:0">${esc(hit)}</pre></div>${after?`<pre style="white-space:pre-wrap;font-family:inherit;font-size:13px">${esc(after)}</pre>`:""}</div>`;
-    document.getElementById("drawer").classList.add("open");
-    setTimeout(() => document.getElementById("srcHit")?.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
-  } else {
-    body.innerHTML = `<pre style="padding:16px 20px;white-space:pre-wrap;font-family:inherit;font-size:13px">${esc(raw)}</pre>`;
-    document.getElementById("drawer").classList.add("open");
-    body.scrollTop = 0;
-  }
+  document.getElementById("drawer").classList.add("open");
+  setTimeout(() => document.getElementById("srcHit")?.scrollIntoView({ behavior: "smooth", block: "center" }), 90);
 }
 
 /* Export / Import (100% Compatible with Master_Board.html!) */
@@ -978,16 +1129,16 @@ function copyMD() {
   const lat = entries.filter(([,r]) => r.status === "later");
   const app = entries.filter(([,r]) => r.status === "approved").length;
   let md = `# Colleague MCQ Review Summary\nApproved: ${app} | Flagged: ${flg.length} | Later: ${lat.length}\n\n`;
-  if (flg.length) {
-    md += `## Flagged (${flg.length})\n` + flg.map(([id,r]) => `- **${id}**: ${r.note || "(Flagged)"}`).join("\n") + "\n\n";
-  }
-  if (lat.length) {
-    md += `## Later (${lat.length})\n` + lat.map(([id,r]) => `- **${id}**: ${r.note || "(Later)"}`).join("\n") + "\n";
-  }
+  if (flg.length) md += `## Flagged (${flg.length})\n` + flg.map(([id,r]) => `- **${id}**: ${r.note || "(Flagged)"}`).join("\n") + "\n\n";
+  if (lat.length) md += `## Later (${lat.length})\n` + lat.map(([id,r]) => `- **${id}**: ${r.note || "(Later)"}`).join("\n") + "\n";
   navigator.clipboard.writeText(md).then(() => toast("Copied summary to clipboard!"));
 }
 
 document.addEventListener("keydown", e => {
+  if (document.getElementById("lightbox").classList.contains("open")) {
+    if (e.key === "Escape") document.getElementById("lightbox").classList.remove("open");
+    return;
+  }
   if (document.getElementById("drawer").classList.contains("open")) {
     if (e.key === "Escape") closeDrawer();
     return;
