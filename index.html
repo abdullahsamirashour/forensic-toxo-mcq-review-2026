@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MCQ Problem Review — Forensic &amp; Toxicology 2026</title>
+<style>
+:root {
+  --bg: #f4f6fb; --bg2: #eef2f8; --bg3: #e4eaf4; --card: #ffffff;
+  --text: #0f172a; --muted: #526075; --border: #d5dde9;
+  --accent: #2563eb; --accent2: #1d4ed8;
+  --green: #059669; --green-bg: rgba(5,150,105,0.11);
+  --red: #dc2626; --red-bg: rgba(220,38,38,0.10);
+  --amber: #d97706; --amber-bg: rgba(217,119,6,0.11);
+  --purple: #7c3aed; --purple-bg: rgba(124,58,237,0.10);
+  --cyan: #0891b2; --cyan-bg: rgba(8,145,178,0.10);
+  --shadow: 0 4px 18px rgba(15,23,42,0.07);
+}
+[data-theme="dark"] {
+  --bg: #0b1220; --bg2: #111a2e; --bg3: #18233c; --card: #131d33;
+  --text: #e6edf8; --muted: #94a3b8; --border: #253453;
+  --accent: #3b82f6; --accent2: #60a5fa;
+  --green: #10b981; --green-bg: rgba(16,185,129,0.15);
+  --red: #f87171; --red-bg: rgba(248,113,113,0.15);
+  --amber: #fbbf24; --amber-bg: rgba(251,191,36,0.14);
+  --purple: #a78bfa; --purple-bg: rgba(167,139,250,0.16);
+  --cyan: #22d3ee; --cyan-bg: rgba(34,211,238,0.14);
+  --shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--card); border-bottom: 1px solid var(--border);
+  padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px;
+  align-items: center; justify-content: space-between;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.05);
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand h1 { margin: 0; font-size: 16px; font-weight: 800; }
+.brand .sub { font-size: 11.5px; color: var(--muted); }
+.top-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--card); color: var(--text); font-size: 12.5px; font-weight: 700;
+  cursor: pointer; text-decoration: none; transition: .12s;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); background: var(--bg2); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn-sm { padding: 4px 9px; font-size: 12px; border-radius: 7px; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--accent2); }
+.btn-green { background: var(--green); border-color: var(--green); color: #fff; }
+.btn-green:hover:not(:disabled) { filter: brightness(1.06); }
+.btn-red { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+.btn-amber { background: var(--amber-bg); border-color: var(--amber); color: var(--amber); }
+.btn-purple { background: var(--purple-bg); border-color: var(--purple); color: var(--purple); }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 14px 14px 36px; }
+
+.prog-strip {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 10px 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.prog-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.prog-bar { height: 7px; background: var(--bg3); border-radius: 99px; overflow: hidden; }
+.prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); transition: width .25s; }
+
+.filters {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px;
+}
+.seg { display: inline-flex; background: var(--bg2); border: 1px solid var(--border); border-radius: 9px; padding: 3px; gap: 3px; }
+.seg button {
+  border: none; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700;
+  padding: 5px 11px; border-radius: 7px; cursor: pointer;
+}
+.seg button.active { background: var(--accent); color: #fff; }
+select, .search-inp {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 6px 10px; font-size: 12.5px; color: var(--text);
+}
+.search-inp { min-width: 170px; flex: 1; }
+.chk-lbl {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700;
+  color: var(--muted); cursor: pointer; padding: 4px 8px; background: var(--bg2);
+  border-radius: 8px; border: 1px solid var(--border);
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2.5px 8px;
+  border-radius: 99px; font-size: 11.5px; font-weight: 800;
+}
+.b-green { background: var(--green-bg); color: var(--green); }
+.b-red { background: var(--red-bg); color: var(--red); }
+.b-amber { background: var(--amber-bg); color: var(--amber); }
+.b-purple { background: var(--purple-bg); color: var(--purple); }
+.b-blue { background: rgba(37,99,235,0.12); color: var(--accent2); }
+.b-cyan { background: var(--cyan-bg); color: var(--cyan); }
+.b-gray { background: var(--bg3); color: var(--muted); }
+
+.qcard {
+  background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 15px 17px; box-shadow: var(--shadow);
+}
+.qcard-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; padding-bottom: 10px; margin-bottom: 11px; border-bottom: 1px solid var(--border);
+}
+.verdict-banner {
+  background: var(--bg2); border: 1.5px solid var(--border); border-left: 5px solid var(--accent);
+  border-radius: 11px; padding: 11px 14px; margin-bottom: 12px;
+}
+.verdict-banner.v-red { border-left-color: var(--red); }
+.verdict-banner.v-amber { border-left-color: var(--amber); }
+.verdict-banner.v-purple { border-left-color: var(--purple); }
+.verdict-ans { font-size: 15px; font-weight: 800; color: var(--green); margin: 5px 0 4px; }
+.verdict-why { font-size: 13.5px; color: var(--text); line-height: 1.6; }
+
+.split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 820px) { .split-2 { grid-template-columns: 1fr; } }
+
+.side-box {
+  background: var(--bg2); border: 1.2px solid var(--border); border-radius: 11px;
+  padding: 12px 14px;
+}
+.side-box.s-ok { border-left: 4px solid var(--green); }
+.side-box.s-bad { border-left: 4px solid var(--red); }
+.side-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+
+.opts-list { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.opts-list li {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 7px 11px; font-size: 13.5px; line-height: 1.45;
+}
+.opts-list li.hit-ok { background: var(--green-bg); border: 1.5px solid var(--green); font-weight: 700; }
+.opts-list li.hit-bad { background: var(--red-bg); border: 1.5px solid var(--red); font-weight: 700; }
+
+.src-ans {
+  margin-top: 10px; padding: 8px 11px; background: var(--card);
+  border: 1px solid var(--border); border-radius: 8px; font-size: 13px; line-height: 1.5;
+}
+.note-row { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.note-row input {
+  flex: 1; min-width: 220px; background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 9px; padding: 9px 12px; font-size: 13.5px; color: var(--text);
+}
+
+.focus-bar {
+  position: sticky; bottom: 10px; z-index: 30; margin-top: 12px;
+  background: var(--card); border: 1.5px solid var(--border); border-radius: 13px;
+  padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: space-between; align-items: center;
+  box-shadow: 0 8px 28px rgba(15,23,42,0.16);
+}
+
+/* Slide-Over Drawer (Book / Lecture / Source Text) */
+.drawer-backdrop {
+  position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,0.55);
+  display: none; justify-content: flex-end;
+}
+.drawer-backdrop.open { display: flex; }
+.drawer {
+  width: min(760px, 100vw); height: 100vh; background: var(--card);
+  display: flex; flex-direction: column; box-shadow: -8px 0 32px rgba(0,0,0,0.25);
+}
+.drawer-head {
+  padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--bg2);
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.drawer-body { flex: 1; overflow-y: auto; }
+.src-toolbar {
+  position: sticky; top: 0; z-index: 5; background: var(--bg2);
+  border-bottom: 1px solid var(--border); padding: 9px 14px;
+  display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+}
+.src-toolbar input {
+  flex: 1; min-width: 160px; background: var(--card); border: 1px solid var(--border);
+  border-radius: 7px; padding: 6px 10px; font-size: 12.5px; color: var(--text);
+}
+
+/* Formatted Book & Lecture Cards */
+.md-view { padding: 16px 20px; font-size: 14px; line-height: 1.7; }
+.md-view h1, .md-view h2, .md-view h3 { margin: 14px 0 7px; }
+.md-view table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+.md-view th, .md-view td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+.md-view th { background: var(--bg2); }
+.page-anchor {
+  margin: 14px 0 8px; padding: 5px 10px; border-radius: 7px;
+  background: var(--bg3); font-size: 12px; font-weight: 800; color: var(--accent2);
+}
+.page-anchor.pulse { background: var(--amber-bg); color: var(--amber); border: 1.5px solid var(--amber); }
+
+.lec-wrap { padding: 14px 16px 28px; display: flex; flex-direction: column; gap: 12px; }
+.lec-q-ctx { background: var(--bg3); border: 1px solid var(--border); border-left: 4px solid var(--accent2); border-radius: 10px; padding: 10px 14px; font-size: 13px; }
+.lec-verdict-box { background: var(--purple-bg); border: 1.5px solid var(--purple); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; line-height: 1.65; }
+.lec-hi-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; }
+.lec-hi-item { padding: 7px 10px; border-radius: 8px; margin-top: 6px; font-size: 13px; line-height: 1.6; background: var(--bg2); border-left: 3.5px solid var(--accent2); }
+.lec-hi-item.cancel { border-left-color: var(--amber); background: var(--amber-bg); }
+.lec-hi-item.emph { border-left-color: var(--red); background: var(--red-bg); }
+.lec-hi-item.extra { border-left-color: var(--cyan); background: var(--cyan-bg); }
+.lec-sec-card { background: var(--card); border: 1.2px solid var(--border); border-radius: 12px; overflow: hidden; }
+.lec-sec-card.top-match { border-color: var(--purple); box-shadow: 0 3px 12px rgba(124,58,237,0.12); }
+.lec-sec-head { background: var(--bg3); padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lec-sec-title { font-size: 14.5px; font-weight: 800; direction: auto; unicode-bidi: plaintext; }
+.lec-sec-body { padding: 14px 16px; font-size: 14.5px; line-height: 1.85; }
+.lec-para { margin: 0 0 9px; direction: auto; unicode-bidi: plaintext; text-align: start; }
+.lec-subhead { font-size: 14px; font-weight: 800; color: var(--accent2); margin: 12px 0 6px; padding-bottom: 3px; border-bottom: 1px dashed var(--border); direction: auto; unicode-bidi: plaintext; text-align: start; }
+.lec-speaker { display: inline-block; margin: 3px 0 8px; padding: 4px 10px; background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; font-size: 12.5px; color: var(--muted); direction: auto; unicode-bidi: plaintext; }
+.lec-quote { margin: 8px 0 10px; padding: 9px 13px; border-radius: 8px; background: var(--green-bg); border-inline-start: 4px solid var(--green); font-size: 14px; line-height: 1.75; direction: auto; unicode-bidi: plaintext; text-align: start; }
+.lec-ul { margin: 4px 0 10px; padding-inline-start: 22px; direction: auto; unicode-bidi: plaintext; text-align: start; }
+.lec-ul li { margin-bottom: 5px; }
+.lec-kw { background: rgba(245,158,11,0.32); padding: 1px 4px; border-radius: 4px; font-weight: 700; border-bottom: 1.5px solid #d97706; }
+.lec-kw-bar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 6px; }
+.lec-kw-chip { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); cursor: pointer; }
+
+.src-jump-hit { background: rgba(245,158,11,0.20); border: 2px solid #f59e0b; border-left: 5px solid #d97706; border-radius: 9px; padding: 10px 12px; margin: 10px 0; }
+.src-jump-tag { display: inline-block; font-size: 11px; font-weight: 800; background: #f59e0b; color: #000; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
+
+.toast {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+  background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px;
+  font-size: 13px; font-weight: 700; display: none; z-index: 200;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <span style="font-size:22px">🩺</span>
+    <div>
+      <h1>MCQ Problem Review — Forensic &amp; Toxicology 2026</h1>
+      <div class="sub">Zero-Clutter Edition • Only the 80 Problematic MCQs (43 Forensic + 37 Toxo) • 2026 Books &amp; Lectures Built-in</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-primary" onclick="downloadJSON()" title="Download JSON to send back on WhatsApp/Telegram">📤 Download My Review (JSON)</button>
+    <button class="btn" onclick="copyMD()">📋 Copy Summary</button>
+    <label class="btn" style="margin:0;cursor:pointer">📂 Load JSON<input type="file" accept=".json" style="display:none" onchange="importJSON(event)" /></label>
+    <button class="btn" onclick="toggleTheme()">🌗</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="prog-strip">
+    <div class="prog-top">
+      <div id="progStats" style="font-size:13.5px;font-weight:800"></div>
+      <div style="font-size:12px;color:var(--muted)">Shortcuts: <code>←/→</code> Nav • <code>A</code> Approve &amp; Next • <code>F</code> Flag • Saved automatically in browser</div>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+
+    <div class="filters">
+      <div class="seg" id="subjSeg">
+        <button class="active" data-subj="" onclick="setSubj('')">All (<span id="cntAll">80</span>)</button>
+        <button data-subj="Forensic" onclick="setSubj('Forensic')">Forensic (<span id="cntFor">43</span>)</button>
+        <button data-subj="Toxicology" onclick="setSubj('Toxicology')">Toxicology (<span id="cntTox">37</span>)</button>
+      </div>
+      <select id="fKind" onchange="CUR_IDX=0;render()">
+        <option value="">All Issue Types</option>
+        <option value="conflict">⚔️ Real Conflicts (36)</option>
+        <option value="wrong">❌ Wrong in Source (16)</option>
+        <option value="oob">🚫 Out of 2026 Book (12)</option>
+        <option value="lecture">🎙️ Lecture Shifts (7)</option>
+        <option value="flaw">🚨 Flawed Options (9)</option>
+        <option value="solved">📖 Solved Unanswered (25)</option>
+      </select>
+      <select id="fState" onchange="CUR_IDX=0;render()">
+        <option value="">All States</option>
+        <option value="pending">⏳ Pending Only</option>
+        <option value="approved">✅ Approved</option>
+        <option value="flagged">🚩 Flagged</option>
+        <option value="later">⏭️ Later</option>
+      </select>
+      <input class="search-inp" id="fSearch" placeholder="🔍 Search MCQ ID, stem, chapter..." oninput="CUR_IDX=0;render()" />
+      <label class="chk-lbl"><input type="checkbox" id="chkSolved" onchange="CUR_IDX=0;render()" /> +25 Solved (Optional)</label>
+    </div>
+  </div>
+
+  <div id="cardStage"></div>
+</div>
+
+<!-- SLIDE-OVER DRAWER -->
+<div class="drawer-backdrop" id="drawer" onclick="if(event.target===this) closeDrawer()">
+  <div class="drawer">
+    <div class="drawer-head">
+      <div id="drawerTitle" style="font-weight:800;font-size:14px">📖 Reference</div>
+      <button class="btn btn-sm btn-red" onclick="closeDrawer()">✕ Close</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+const D = window.MCQ_REV_DATA;
+const STORAGE_KEY = "forensic_toxo_2026_master_review_v1";
+let REVIEWS = {};
+try { REVIEWS = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch(e) { REVIEWS = {}; }
+
+let CUR_SUBJ = "";
+let CUR_IDX = 0;
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function normTxt(s) {
+  return String(s || "").toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, " ").trim();
+}
+function stripMd(s) {
+  return String(s == null ? "" : s).replace(/\*\*\*([^*]+)\*\*\*/g,"$1").replace(/\*\*([^*]+)\*\*/g,"$1").replace(/\*([^*]+)\*/g,"$1").replace(/`([^`]+)`/g,"$1").replace(/\s+/g," ").trim();
+}
+function shortSent(txt, n = 260) {
+  const c = stripMd(txt || "");
+  if (c.length <= n) return c;
+  const cut = c.slice(0, n);
+  const d = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("; "));
+  return d > 80 ? cut.slice(0, d + 1) : cut + "…";
+}
+function cleanSourceAnswer(ans) {
+  return String(ans || "")
+    .replace(/\n?>\s*\*\*Related \/ Variant \/ Conflict Links:\*\*[\s\S]*$/i, "")
+    .replace(/\n?\[Model Answer Key[^\]]*\]:[^\n]*/gi, "")
+    .replace(/\n?---+\s*$/g, "")
+    .trim();
+}
+function renderRich(s) {
+  if (!s || !String(s).trim()) return "";
+  let out = esc(String(s).replace(/\r/g, "").trim());
+  out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+  out = out.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
+  out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  out = out.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>");
+  out = out.replace(/\n/g, "<br>");
+  return out;
+}
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.style.display = "block";
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.style.display = "none", 2200);
+}
+function toggleTheme() {
+  const nxt = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", nxt);
+  localStorage.setItem("mcq_rev_theme", nxt);
+}
+(function(){ const t = localStorage.getItem("mcq_rev_theme"); if (t) document.documentElement.setAttribute("data-theme", t); })();
+
+function saveReviews() { localStorage.setItem(STORAGE_KEY, JSON.stringify(REVIEWS)); }
+function setReview(qid, status, note, forceStatus = false) {
+  if (!qid) return;
+  const cur = REVIEWS[qid] || { status: "", note: "", ts: "" };
+  if (status !== undefined) cur.status = (!forceStatus && cur.status === status && note === undefined) ? "" : status;
+  if (note !== undefined) cur.note = note;
+  cur.ts = new Date().toISOString();
+  if (!cur.status && !cur.note.trim()) delete REVIEWS[qid];
+  else REVIEWS[qid] = cur;
+  saveReviews();
+}
+function getCardState(c) {
+  const r1 = REVIEWS[c.primary_id];
+  const r2 = c.peer_id ? REVIEWS[c.peer_id] : null;
+  return { status: (r1 && r1.status) || (r2 && r2.status) || "", note: (r1 && r1.note) || (r2 && r2.note) || "" };
+}
+
+/* Option Highlighting (Zero False Greens + Dual Printed/Handwritten Support) */
+function extractLetter(ans) {
+  const s = String(ans || "").trim();
+  if (!s) return null;
+  let m = s.match(/^\(?([a-fA-F])[\)\.\:\-\s]/);
+  if (m) return m[1].toLowerCase();
+  m = s.match(/(?:printed\s*key|model\s*answer|answer\s*key|key|answer)\s*[:\-]\s*\(?([a-fA-F])(?:\b|[\)\.\:\-\s])/i);
+  if (m) return m[1].toLowerCase();
+  if (/^[a-fA-F]$/.test(s)) return s.toLowerCase();
+  return null;
+}
+function stripOptPrefix(o) {
+  return String(o || "").replace(/^\s*\(?[a-fA-F][\)\.\:\-\s]+/, "").replace(/^[\s•\-\*]+/, "").trim();
+}
+function matchOptIdx(options, ansText) {
+  if (!options || !options.length || !ansText) return -1;
+  const lt = extractLetter(ansText);
+  if (lt) {
+    const idx = options.findIndex(o => {
+      const m = String(o || "").trim().replace(/^[\s•\-\*]+/, "").match(/^\(?([a-fA-F])[\)\.\:\-\s]/);
+      return m && m[1].toLowerCase() === lt;
+    });
+    if (idx >= 0) return idx;
+  }
+  const aN = normTxt(stripOptPrefix(ansText));
+  if (!aN || aN.length < 3) return -1;
+  let bi = -1, bl = 0;
+  options.forEach((o, i) => {
+    const oN = normTxt(stripOptPrefix(o));
+    if (oN.length >= 3 && (aN.includes(oN) || oN.includes(aN)) && oN.length > bl) { bl = oN.length; bi = i; }
+  });
+  return bi;
+}
+function renderOpts(options, srcAns, bookAns, isWrong, isOk, showBookOnWrong = false) {
+  if (!options || !options.length) return "";
+  const bookIdx = bookAns ? matchOptIdx(options, bookAns) : -1;
+  const s = String(srcAns || "");
+  const pM = s.match(/printed\s*key\s*:\s*\(?([a-fA-F])\b/i);
+  const oM = s.match(/handwritten\s*(?:override|correction)[^:]*:\s*\(?([a-fA-F])\b/i);
+  const pIdx = pM ? matchOptIdx(options, pM[1]) : -1;
+  const oIdx = oM ? matchOptIdx(options, oM[1]) : -1;
+  const ansIdx = (oIdx >= 0) ? oIdx : matchOptIdx(options, srcAns);
+  return `<ul class="opts-list">` + options.map((o, oi) => {
+    let cls = "", icon = "";
+    if (pIdx >= 0 && oIdx >= 0 && pIdx !== oIdx) {
+      if (oi === pIdx) {
+        const ok = (bookIdx >= 0) ? (oi === bookIdx) : !isWrong;
+        cls = ok ? "hit-ok" : "hit-bad"; icon = ok ? "✅ (Printed key) " : "❌ (Printed key) ";
+      } else if (oi === oIdx) {
+        const ok = (bookIdx >= 0) ? (oi === bookIdx) : isOk;
+        cls = ok ? "hit-ok" : "hit-bad"; icon = ok ? "✅ (Handwritten override) " : "❌ (Handwritten override) ";
+      }
+    } else if (oi === ansIdx) {
+      if (bookIdx >= 0) {
+        if (oi === bookIdx) { cls = "hit-ok"; icon = "✅ "; }
+        else { cls = "hit-bad"; icon = "❌ "; }
+      } else if (isWrong) { cls = "hit-bad"; icon = "❌ "; }
+      else if (isOk) { cls = "hit-ok"; icon = "✅ "; }
+      else { icon = "👉 "; }
+    } else if (showBookOnWrong && bookIdx >= 0 && oi === bookIdx && (isWrong || (ansIdx >= 0 && ansIdx !== bookIdx))) {
+      cls = "hit-ok"; icon = "✅ (2026 Book) ";
+    }
+    return `<li class="${cls}">${icon}${renderRich(o)}</li>`;
+  }).join("") + `</ul>`;
+}
+
+/* Book Citation Pills */
+function mapChapBook(ch) {
+  let m;
+  if ((m = ch.match(/^Forensic\s*—\s*Ch\.\s*(\d+)/))) return `for26_ch${m[1].padStart(2,"0")}`;
+  if ((m = ch.match(/^Toxicology\s*—\s*Ch\.\s*(\d+)/))) return `tox26_ch${m[1].padStart(2,"0")}`;
+  return null;
+}
+function parseBookPills(refStr, fallbackChap) {
+  const pills = [];
+  if (refStr && !/not in 2026/i.test(refStr)) {
+    let lastBk = null;
+    for (const raw of refStr.split(/[;|]/)) {
+      const seg = raw.trim(); if (!seg) continue;
+      let bk = lastBk;
+      if (/forensic/i.test(seg) && !/practical/i.test(seg)) bk = "for26";
+      else if (/toxicolog|toxo/i.test(seg) && !/practical/i.test(seg)) bk = "tox26";
+      else if (/practical/i.test(seg)) bk = "prac26";
+      if (bk) lastBk = bk;
+      const cm = seg.match(/ch\.?\s*(\d+)/i);
+      const pm = seg.match(/(?:pdf\s*p\.?|pp?\.?)\s*(\d+)/i);
+      if (bk && cm) {
+        const key = `${bk}_ch${String(parseInt(cm[1],10)).padStart(2,"0")}`;
+        if (D.books[key]) pills.push({ label: seg.slice(0, 44), key, page: pm ? pm[1] : "", isPdf: /pdf\s*p/i.test(seg) });
+      }
+    }
+  }
+  if (!pills.length && fallbackChap) {
+    const k = mapChapBook(fallbackChap);
+    if (k && D.books[k]) pills.push({ label: D.books[k].title.slice(0, 38), key: k, page: "", isPdf: false });
+  }
+  return pills.map(p => `<button class="btn btn-sm" onclick="openBook('${p.key}','${p.page}',${p.isPdf})">📖 ${esc(p.label)}</button>`).join(" ");
+}
+
+/* Source Pills */
+function renderSourcePills(sources, qObj) {
+  if (!sources || !sources.length) return "";
+  return sources.map(s => {
+    if (s.url) return `<a class="btn btn-sm" href="${esc(s.url)}" target="_blank">✈️ ${esc(s.label)}</a>`;
+    if (s.txt_key) return `<button class="btn btn-sm" onclick="openSrcText(${JSON.stringify(s.txt_key).replace(/"/g,'&quot;')},'${qObj.id}')">📝 ${esc(s.label)}</button>`;
+    return `<span class="badge b-gray">📄 ${esc(s.label)}</span>`;
+  }).join(" ");
+}
+
+function getPool() {
+  const incSolved = document.getElementById("chkSolved").checked || document.getElementById("fKind").value === "solved";
+  return incSolved ? [...D.cards, ...D.solved_cards] : D.cards;
+}
+function getFiltered() {
+  const pool = getPool();
+  const kind = document.getElementById("fKind").value;
+  const st = document.getElementById("fState").value;
+  const q = (document.getElementById("fSearch").value || "").trim().toLowerCase();
+  return pool.filter(c => {
+    if (CUR_SUBJ && c.subj !== CUR_SUBJ) return false;
+    if (kind && c.kind !== kind) return false;
+    if (st) {
+      const cs = getCardState(c).status;
+      if (st === "pending" && cs) return false;
+      if (st === "approved" && cs !== "approved") return false;
+      if (st === "flagged" && cs !== "flagged") return false;
+      if (st === "later" && cs !== "later") return false;
+    }
+    if (q) {
+      const hay = (c.card_id + " " + c.primary_id + " " + c.peer_id + " " + c.chapter + " " + (c.a?.stem||"") + " " + (c.b?.stem||"")).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function setSubj(s) {
+  CUR_SUBJ = s; CUR_IDX = 0;
+  document.querySelectorAll("#subjSeg button").forEach(b => b.classList.toggle("active", b.dataset.subj === s));
+  render();
+}
+
+function lecVerdictBadge(v) {
+  const m = {
+    CONFIRMS_2026_BOOK: ["b-green","✅ Confirms 2026 Book"],
+    SUPPORTS_SOURCE_ANSWER: ["b-red","⚠️ Doctor Supported Source"],
+    CONFIRMS_LECTURE_EXTRA_IN_SCOPE: ["b-cyan","🎓 Lecture Extra Confirmed"],
+    VERBALLY_CANCELLED: ["b-amber","✂️ Verbally Cancelled"],
+    NOT_MENTIONED_IN_LECTURE: ["b-gray","ℹ️ Not in Lecture"]
+  };
+  const [cls, lbl] = m[v] || ["b-gray", v || ""];
+  return `<span class="badge ${cls}">${lbl}</span>`;
+}
+
+function renderSideBox(side, label, pairBookAns, isSingle = false) {
+  if (!side) return "";
+  const aud = side.audit;
+  const cleanAns = cleanSourceAnswer(side.answer);
+  const bookAns = (aud && aud.book_answer) || pairBookAns || "";
+  let isWrong = aud && ["WRONG_IN_SOURCE","ERRATA_OUTDATED"].includes(aud.answer_status);
+  let isOk = aud && ["CONFIRMED","CONFLICT_RESOLVED"].includes(aud.answer_status);
+  if (!aud && bookAns) {
+    const sIdx = matchOptIdx(side.options, cleanAns);
+    const bIdx = matchOptIdx(side.options, bookAns);
+    if (sIdx >= 0 && bIdx >= 0) { if (sIdx === bIdx) isOk = true; else isWrong = true; }
+  }
+  const sb = isWrong ? `<span class="badge b-red">❌ Source Wrong</span>` :
+    (isOk ? `<span class="badge b-green">✅ Book Matches</span>` : `<span class="badge b-gray">${side.part}</span>`);
+  return `
+    <div class="side-box ${isWrong ? 's-bad' : (isOk ? 's-ok' : '')}">
+      <div class="side-top">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <strong>${label}: ${side.id}</strong>
+          <span class="badge ${side.part==='Prev'?'b-blue':'b-gray'}">${side.part}</span>
+          ${sb}
+          ${side.exam_year ? `<span class="badge b-cyan">${esc(side.exam_year)}</span>` : ""}
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px">${renderSourcePills(side.sources, side)}</div>
+      <div style="font-size:14.5px;line-height:1.6;margin-bottom:6px">${renderRich(side.stem)}</div>
+      ${renderOpts(side.options, cleanAns, bookAns, isWrong, isOk, isSingle)}
+      <div class="src-ans"><strong>🔒 Source Answer:</strong> ${renderRich(cleanAns || "(Unanswered)")}</div>
+    </div>`;
+}
+
+function render() {
+  const pool = getPool();
+  document.getElementById("cntAll").textContent = pool.length;
+  document.getElementById("cntFor").textContent = pool.filter(c => c.subj === "Forensic").length;
+  document.getElementById("cntTox").textContent = pool.filter(c => c.subj === "Toxicology").length;
+
+  const scopePool = CUR_SUBJ ? pool.filter(c => c.subj === CUR_SUBJ) : pool;
+  let app = 0, flg = 0, lat = 0;
+  for (const c of scopePool) {
+    const st = getCardState(c).status;
+    if (st === "approved") app++;
+    else if (st === "flagged") flg++;
+    else if (st === "later") lat++;
+  }
+  const done = app + flg + lat;
+  const pct = scopePool.length ? Math.round((done / scopePool.length) * 100) : 0;
+  document.getElementById("progStats").textContent =
+    `${CUR_SUBJ || "All"} Progress: ${done} / ${scopePool.length} (${pct}%)  •  ✅ ${app}  |  🚩 ${flg}  |  ⏭️ ${lat}  |  ⏳ ${scopePool.length - done}`;
+  document.getElementById("progFill").style.width = pct + "%";
+
+  const list = getFiltered();
+  const stage = document.getElementById("cardStage");
+  if (!list.length) {
+    stage.innerHTML = `<div class="qcard" style="text-align:center;padding:34px;color:var(--muted)"><h3>🎉 All done in this filter!</h3><p>Click <strong>📤 Download My Review (JSON)</strong> at the top to send your decisions back.</p></div>`;
+    return;
+  }
+  if (CUR_IDX >= list.length) CUR_IDX = list.length - 1;
+  if (CUR_IDX < 0) CUR_IDX = 0;
+
+  const c = list[CUR_IDX];
+  const st = getCardState(c);
+  const borderStyle = st.status === "approved" ? "border-color:var(--green);box-shadow:inset 5px 0 0 var(--green);" :
+    (st.status === "flagged" ? "border-color:var(--red);box-shadow:inset 5px 0 0 var(--red);" :
+    (st.status === "later" ? "border-color:var(--amber);box-shadow:inset 5px 0 0 var(--amber);" : ""));
+  const decBadge = st.status === "approved" ? `<span class="badge b-green">✅ Approved</span>` :
+    (st.status === "flagged" ? `<span class="badge b-red">🚩 Flagged</span>` :
+    (st.status === "later" ? `<span class="badge b-amber">⏭️ Later</span>` : `<span class="badge b-gray">⏳ Pending</span>`));
+
+  const primaryAud = (c.a && c.a.audit && c.a.audit.book_answer) ? c.a.audit : ((c.b && c.b.audit) ? c.b.audit : (c.a && c.a.audit));
+  const lecRc = D.lec_rechecks[c.primary_id] || (c.peer_id && D.lec_rechecks[c.peer_id]);
+  const bookBtns = parseBookPills(primaryAud && primaryAud.book_ref, c.chapter);
+  const lecBtn = D.lec_by_chap[c.chapter]
+    ? `<button class="btn btn-sm btn-purple" onclick="openLec('${c.primary_id}')">🎙️ المحاضرة (2026)</button>` : "";
+  const refBtns = `${bookBtns} ${lecBtn}`;
+
+  const kindCls = c.kind === "conflict" || c.kind === "wrong" ? "v-red" : (c.kind === "lecture" ? "v-purple" : "v-amber");
+  const fullNotes = [
+    c.a && c.a.audit ? `${c.a.id}: ${c.a.audit.audit_note}` : "",
+    c.b && c.b.audit ? `${c.b.id}: ${c.b.audit.audit_note}` : ""
+  ].filter(Boolean).join("\n\n");
+
+  stage.innerHTML = `
+    <div class="qcard" style="${borderStyle}">
+      <div class="qcard-head">
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+          <strong style="font-size:15.5px">${esc(c.card_id)}</strong>
+          ${decBadge}
+          <span class="badge ${c.kind==='conflict'||c.kind==='wrong'?'b-red':(c.kind==='lecture'?'b-purple':'b-amber')}">${c.kind_label}</span>
+          <span class="badge b-blue">${esc(c.chapter)}</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn btn-sm ${st.status==='approved'?'btn-green':''}" onclick="actCard('approved',false)">${st.status==='approved'?'✅ Approved':'👍 Approve'}</button>
+          <button class="btn btn-sm ${st.status==='flagged'?'btn-red':''}" onclick="actCard('flagged',false)">${st.status==='flagged'?'🚩 Flagged':'🚩 Flag'}</button>
+          <button class="btn btn-sm ${st.status==='later'?'btn-amber':''}" onclick="actCard('later',false)">⏭️ Later</button>
+        </div>
+      </div>
+
+      ${primaryAud ? `
+      <div class="verdict-banner ${kindCls}">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+          <span style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:var(--muted)">
+            🏆 2026 Department Book Verdict ${lecRc ? "• 🎙️ Lecture Checked" : ""}
+          </span>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">${refBtns}</div>
+        </div>
+        <div class="verdict-ans">✅ ${renderRich(primaryAud.book_answer || "(See explanation below)")}</div>
+        <div class="verdict-why">${esc(shortSent(primaryAud.audit_note, 300))}</div>
+        ${lecRc ? `<div style="margin-top:7px;padding:7px 10px;background:var(--purple-bg);border-radius:8px;font-size:13px">${lecVerdictBadge(lecRc.lecture_verdict)} <strong>Doctor 2026:</strong> ${esc(shortSent(lecRc.final_recommendation || lecRc.lecture_evidence, 240))}</div>` : ""}
+        ${fullNotes.length > 300 ? `<details style="margin-top:6px"><summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--accent2)">▸ Show full detailed explanation</summary><div style="margin-top:5px;font-size:13px;color:var(--muted);white-space:pre-wrap">${esc(fullNotes)}</div></details>` : ""}
+      </div>` : ""}
+
+      ${c.kind === "conflict"
+        ? `<div class="split-2">${renderSideBox(c.a, "Side A", primaryAud && primaryAud.book_answer, false)}${renderSideBox(c.b, "Side B", primaryAud && primaryAud.book_answer, false)}</div>`
+        : renderSideBox(c.a, "Question", primaryAud && primaryAud.book_answer, true)
+      }
+
+      <div class="note-row">
+        <input type="text" id="cardNoteInp" value="${esc(st.note)}" placeholder="✍️ اكتب ملاحظتك هنا لو عايز تغيّر الحكم أو تشيل السؤال (بيتحفظ تلقائياً)..." onchange="saveCardNote(this.value)" />
+        <div style="display:flex;gap:5px;flex-wrap:wrap">${refBtns}</div>
+      </div>
+    </div>
+
+    <div class="focus-bar">
+      <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+        <button class="btn" ${CUR_IDX<=0?"disabled":""} onclick="navCard(-1)">⬅️ Prev</button>
+        <span style="font-size:13.5px;font-weight:800">${CUR_IDX + 1} / ${list.length}</span>
+        <button class="btn" ${CUR_IDX>=list.length-1?"disabled":""} onclick="navCard(1)">Next ➡️</button>
+      </div>
+      <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-green" onclick="actCard('approved',true)">✅ Approve &amp; Next</button>
+        <button class="btn btn-amber" onclick="actCard('later',true)">⏭️ Later &amp; Next</button>
+        <button class="btn btn-red" onclick="actCard('flagged',false)">🚩 Flag (Stay to add note)</button>
+      </div>
+    </div>`;
+}
+
+function navCard(delta) {
+  CUR_IDX += delta;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function actCard(status, autoNext) {
+  const list = getFiltered();
+  const c = list[CUR_IDX];
+  if (!c) return;
+  if (autoNext) {
+    setReview(c.primary_id, status, undefined, true);
+    if (c.peer_id) setReview(c.peer_id, status, undefined, true);
+    if (document.getElementById("fState").value !== "pending") CUR_IDX++;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    toast(`${c.primary_id} → ${status} • Next`);
+  } else {
+    const cur = getCardState(c).status;
+    const nxt = (cur === status) ? "" : status;
+    setReview(c.primary_id, nxt, undefined, true);
+    if (c.peer_id && REVIEWS[c.peer_id]) setReview(c.peer_id, nxt, undefined, true);
+    render();
+    if (nxt === "flagged") {
+      setTimeout(() => document.getElementById("cardNoteInp")?.focus(), 40);
+    }
+    toast(nxt ? `${c.primary_id} marked ${nxt}` : `Cleared ${c.primary_id}`);
+  }
+}
+
+function saveCardNote(val) {
+  const list = getFiltered();
+  const c = list[CUR_IDX];
+  if (!c) return;
+  setReview(c.primary_id, undefined, val);
+  toast(`Saved note on ${c.primary_id}`);
+}
+
+/* ==================== DRAWER: BOOK + FORMATTED LECTURE + SOURCE TEXT ==================== */
+function closeDrawer() { document.getElementById("drawer").classList.remove("open"); }
+
+function renderMarkdown(md) {
+  const lines = String(md || "").replace(/\r/g, "").split("\n");
+  let html = "", i = 0;
+  const inl = (t) => esc(t).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<em>$1</em>");
+  while (i < lines.length) {
+    const tr = lines[i].trim();
+    const pm = tr.match(/^<!--\s*PAGE:\s*pdf=(\d+)\s*\|\s*printed=([^\s>]+)\s*-->$/);
+    if (pm) { html += `<div class="page-anchor" data-pdf="${pm[1]}" data-printed="${pm[2]}">📄 Printed p. ${esc(pm[2])} (PDF p. ${pm[1]})</div>`; i++; continue; }
+    if (!tr || tr.startsWith("<!--")) { i++; continue; }
+    if (tr === "---") { html += "<hr style='border:0;border-top:1px solid var(--border);margin:12px 0'>"; i++; continue; }
+    const hm = tr.match(/^(#{1,4})\s+(.+)$/);
+    if (hm) { const lv = Math.min(4, hm[1].length); html += `<h${lv}>${inl(hm[2])}</h${lv}>`; i++; continue; }
+    if (tr.startsWith("|") && i + 1 < lines.length && /^\|[\s:\-\|]+\|/.test(lines[i+1].trim())) {
+      const ths = tr.split("|").slice(1,-1).map(c => `<th>${inl(c.trim())}</th>`).join("");
+      i += 2; let rows = "";
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        rows += "<tr>" + lines[i].trim().split("|").slice(1,-1).map(c => `<td>${inl(c.trim())}</td>`).join("") + "</tr>";
+        i++;
+      }
+      html += `<table><thead><tr>${ths}</tr></thead><tbody>${rows}</tbody></table>`; continue;
+    }
+    if (/^[-*+]\s+/.test(tr)) {
+      let li = "";
+      while (i < lines.length && /^[-*+]\s+/.test(lines[i].trim())) { li += `<li>${inl(lines[i].trim().replace(/^[-*+]\s+/,""))}</li>`; i++; }
+      html += `<ul>${li}</ul>`; continue;
+    }
+    if (tr.startsWith(">")) {
+      const ql = [];
+      while (i < lines.length && lines[i].trim().startsWith(">")) { ql.push(lines[i].trim().replace(/^>\s?/,"")); i++; }
+      html += `<div class="lec-quote">${inl(ql.join(" "))}</div>`; continue;
+    }
+    html += `<p style="margin:6px 0">${inl(tr)}</p>`; i++;
+  }
+  return html;
+}
+
+function openBook(key, page, isPdf) {
+  const b = D.books[key];
+  if (!b) { toast("Book chapter not bundled"); return; }
+  document.getElementById("drawerTitle").textContent = `📖 ${b.book_title} — ${b.title}`;
+  const body = document.getElementById("drawerBody");
+  body.innerHTML = `<div class="md-view">${renderMarkdown(b.md)}</div>`;
+  document.getElementById("drawer").classList.add("open");
+  if (page) {
+    setTimeout(() => {
+      let t = isPdf ? body.querySelector(`.page-anchor[data-pdf="${page}"]`) : body.querySelector(`.page-anchor[data-printed="${page}"]`);
+      if (!t) t = body.querySelector(`.page-anchor[data-pdf="${page}"]`) || body.querySelector(`.page-anchor[data-printed="${page}"]`);
+      if (t) { t.classList.add("pulse"); t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    }, 60);
+  } else body.scrollTop = 0;
+}
+
+/* Formatted RTL Lecture Insights Reader */
+const LEC_STOP = new Set(["which","following","about","except","correct","incorrect","false","true","from","with","that","this","have","been","were","when","what","where","most","common","case","male","female","years","year","patient","after","before","during","between","under","over","into","does","regarding","characterized","death","dead","body","found","cause","causes","used","seen","sign","signs","type","types","more","less","than","only","also","such","both","each","some","very","must","should","could","would","none","above","below","all"]);
+const LEC_SYN = {
+  "hemorrhage":["haemorrhage","bleeding","نزيف"],"haemorrhage":["hemorrhage","bleeding","نزيف"],
+  "hypostasis":["lividity","livor","زرقان"],"rigor":["stiffness","تيبس"],"putrefaction":["decomposition","تعفن"],
+  "burn":["burns","حرق","حروق"],"drowning":["drowned","غرق"],"hanging":["شنق","strangulation"],
+  "corrosive":["corrosives","كاوي","alkali","acid"],"paracetamol":["acetaminophen","باراسيتامول"],
+  "phosphide":["phosphides","فوسفيد","قرص الغلة"],"salicylate":["salicylates","aspirin"],
+  "knee":["الركبة","epiphysis","union","21"],"heritage":["inheritance","ميراث","21"],"marriage":["زواج","18"],
+  "brain":["stem","transplantation","transplant"],"cyanide":["سيانيد"],"opioid":["opioids","morphine","heroin","أفيون"],
+  "organophosphate":["organophosphorus","cholinesterase","atropine","oxime"],"botulism":["botulinum","antibiotic","antibiotics"],
+  "wound":["wounds","جرح","جروح","contusion","abrasion","laceration","incised"],"firearm":["bullet","gunshot","shotgun"],
+  "scalp":["hematoma","subdural","extradural","epidural"],"carbon":["monoxide","carboxyhemoglobin"],
+  "alcohol":["ethanol","methanol","ethylene"],"lead":["plumbism","رصاص"],"mercury":["زئبق"],"arsenic":["زرنيخ"],"iron":["deferoxamine","حديد"]
+};
+const _LSEC_CACHE = {};
+function parseLecSecs(md, fn) {
+  if (_LSEC_CACHE[fn]) return _LSEC_CACHE[fn];
+  const lines = String(md || "").replace(/\r/g, "").split("\n");
+  const secs = []; let curT = fn.replace(/\.md$/i,""), curP = "", buf = [], skipToc = false;
+  const flush = () => {
+    const body = buf.join("\n").trim();
+    if (body && body.length > 25) secs.push({ file: fn, title: curT, fullTitle: (curP && curP !== curT) ? `${curP} › ${curT}` : curT, body, norm: normTxt(curP+" "+curT+" "+body), titleNorm: normTxt(curP+" "+curT) });
+    buf = [];
+  };
+  for (const ln of lines) {
+    const tr = ln.trim();
+    if (tr.startsWith("<!--") || tr.includes("@ASU_transcribe_bot") || tr.startsWith("> **تفريغ**")) continue;
+    if (/^#\s+/.test(tr) && !tr.startsWith("##")) continue;
+    if (/^##\s+محتويات المحاضرة/.test(tr)) { skipToc = true; continue; }
+    if (skipToc) { if (/^##\s+/.test(tr)) skipToc = false; else continue; }
+    const hm = tr.match(/^(#{2,3})\s+(.+)$/);
+    if (hm) { flush(); if (hm[1].length === 2) { curP = hm[2].trim(); curT = curP; } else curT = hm[2].trim(); continue; }
+    buf.push(ln);
+  }
+  flush(); _LSEC_CACHE[fn] = secs; return secs;
+}
+function fmtLecInl(txt, kws) {
+  let out = esc(txt).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/g,"$1<em>$2</em>");
+  const ck = (kws || []).filter(k => k && k.length >= 3).sort((a,b) => b.length - a.length).slice(0, 12);
+  if (ck.length) {
+    try {
+      const re = new RegExp("(" + ck.map(k => k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|") + ")", "gi");
+      out = out.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, t) => tag ? tag : t.replace(re, '<mark class="lec-kw">$1</mark>'));
+    } catch(e){}
+  }
+  return out;
+}
+function fmtLecBody(body, kws) {
+  const lines = String(body || "").replace(/\r/g, "").split("\n");
+  let html = "", i = 0;
+  while (i < lines.length) {
+    const tr = lines[i].trim();
+    if (!tr || tr === "---") { i++; continue; }
+    const sh = tr.match(/^#{3,5}\s+(.+)$/);
+    if (sh) { html += `<div class="lec-subhead">${fmtLecInl(sh[1], kws)}</div>`; i++; continue; }
+    const sp = tr.match(/^\[Speaker\s*\d*\]:?\s*(.+)$/i);
+    if (sp) { html += `<div style="direction:auto;text-align:start"><span class="lec-speaker">💬 الطالب: ${fmtLecInl(sp[1], kws)}</span></div>`; i++; continue; }
+    if (tr.startsWith(">")) {
+      const ql = []; while (i < lines.length && lines[i].trim().startsWith(">")) { ql.push(lines[i].trim().replace(/^>\s?/,"")); i++; }
+      html += `<div class="lec-quote">💡 ${fmtLecInl(ql.join(" "), kws)}</div>`; continue;
+    }
+    if (/^[-*+]\s+/.test(tr)) {
+      let li = ""; while (i < lines.length && /^[-*+]\s+/.test(lines[i].trim())) { li += `<li>${fmtLecInl(lines[i].trim().replace(/^[-*+]\s+/,""), kws)}</li>`; i++; }
+      html += `<ul class="lec-ul">${li}</ul>`; continue;
+    }
+    const pl = [];
+    while (i < lines.length) {
+      const c = lines[i].trim();
+      if (!c || c === "---" || /^#{3,5}\s/.test(c) || /^\[Speaker/i.test(c) || c.startsWith(">") || /^[-*+]\s+/.test(c)) break;
+      pl.push(c); i++;
+    }
+    if (pl.length) html += `<p class="lec-para">${fmtLecInl(pl.join(" "), kws)}</p>`;
+  }
+  return html;
+}
+
+let _LEC_ST = null;
+function findQById(qid) {
+  for (const c of [...D.cards, ...D.solved_cards]) {
+    if (c.a && c.a.id === qid) return c.a;
+    if (c.b && c.b.id === qid) return c.b;
+  }
+  return null;
+}
+function openLec(qid) {
+  const q = findQById(qid); if (!q) return;
+  const ls = D.lec_by_chap[q.chapter]; if (!ls) { toast("No lecture mapped"); return; }
+  const blob = [q.stem, ...(q.options||[]).map(stripOptPrefix), q.audit?.book_answer||""].join(" ");
+  const toks = normTxt(blob).split(" ").filter(w => /^\d{2,3}$/.test(w) || (w.length >= 4 && !LEC_STOP.has(w)));
+  const stemSet = new Set(normTxt(q.stem).split(" ").filter(w => w.length >= 4 && !LEC_STOP.has(w)));
+  const uniq = [...new Set(toks)].sort((a,b) => (stemSet.has(b)?10:0) - (stemSet.has(a)?10:0));
+  const kws = [];
+  for (const w of uniq.slice(0, 12)) { kws.push(w); if (LEC_SYN[w]) for (const s of LEC_SYN[w]) if (!kws.includes(s)) kws.push(s); }
+  const scored = [];
+  for (const fn of ls.lecture_files) {
+    const t = D.lec_trans[fn]; if (!t) continue;
+    for (const s of parseLecSecs(t.md, fn)) {
+      let sc = 0, m = [];
+      for (const kw of kws) { if (s.titleNorm.includes(kw)) { sc += 90; m.push(kw); } else if (s.norm.includes(kw)) { sc += 30; m.push(kw); } }
+      if (sc > 0) scored.push({ ...s, sc, matched: [...new Set(m)] });
+    }
+  }
+  scored.sort((a,b) => b.sc - a.sc);
+  _LEC_ST = { qid, q, ls, kws, top: scored.slice(0, 4), mode: "rel", activeFile: ls.lecture_files[0], search: "" };
+  document.getElementById("drawerTitle").textContent = `🎙️ المحاضرة بتقول إيه؟ — ${qid}`;
+  renderLecDrawer();
+  document.getElementById("drawer").classList.add("open");
+}
+function setLecMode(m, fn) { if (!_LEC_ST) return; _LEC_ST.mode = m; if (fn) _LEC_ST.activeFile = fn; renderLecDrawer(); document.getElementById("drawerBody").scrollTop = 0; }
+function renderLecDrawer() {
+  const st = _LEC_ST; if (!st) return;
+  const fSel = st.ls.lecture_files.length > 1 ? `<select onchange="setLecMode('full',this.value)" style="max-width:210px">${st.ls.lecture_files.map(fn => `<option value="${esc(fn)}" ${fn===st.activeFile?'selected':''}>🎙️ ${esc(fn.replace(/\.md$/,''))}</option>`).join("")}</select>` : "";
+  document.getElementById("drawerBody").innerHTML = `
+    <div class="src-toolbar">
+      <button class="btn btn-sm ${st.mode==='rel'?'btn-primary':''}" onclick="setLecMode('rel')">🎯 المرتبط بالسؤال (${st.top.length})</button>
+      <button class="btn btn-sm ${st.mode==='full'?'btn-primary':''}" onclick="setLecMode('full')">📜 المحاضرة كاملة</button>
+      ${fSel}
+      <input type="text" id="lecSearchInp" value="${esc(st.search)}" placeholder="🔍 ابحث في المحاضرة..." oninput="_LEC_ST.search=this.value;renderLecDrawerBody()" />
+    </div>
+    <div id="lecDynBody" class="lec-wrap"></div>`;
+  renderLecDrawerBody();
+}
+function renderLecDrawerBody() {
+  const st = _LEC_ST; const box = document.getElementById("lecDynBody"); if (!st || !box) return;
+  const kw = (st.search || "").trim();
+  const cardHtml = (sec, hls, isTop, mLbl) => `
+    <div class="lec-sec-card ${isTop?'top-match':''}">
+      <div class="lec-sec-head">
+        <div>
+          <div class="lec-sec-title">${isTop?'🎯 ':'📌 '}${esc(sec.fullTitle)}</div>
+          <div style="font-size:11.5px;color:var(--muted)">🎙️ ${esc(sec.file.replace(/\.md$/,''))} ${mLbl ? `• <strong style="color:var(--purple)">${esc(mLbl)}</strong>` : ""}</div>
+        </div>
+      </div>
+      <div class="lec-sec-body">${fmtLecBody(sec.body, hls)}</div>
+    </div>`;
+  let html = "";
+  if (st.mode === "rel" && !kw) {
+    html += `<div class="lec-q-ctx"><strong>❓ ${esc(st.qid)}:</strong> ${esc(shortSent(st.q.stem, 220))}${st.kws.length ? `<div class="lec-kw-bar">${st.kws.slice(0,8).map(k => `<span class="lec-kw-chip" onclick="document.getElementById('lecSearchInp').value='${esc(k)}';_LEC_ST.search='${esc(k)}';renderLecDrawerBody()">${esc(k)}</span>`).join("")}</div>` : ""}</div>`;
+    const rc = D.lec_rechecks[st.qid];
+    if (rc) html += `<div class="lec-verdict-box"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:5px"><strong style="color:var(--purple)">🎓 خلاصة مراجعة المحاضرة</strong>${lecVerdictBadge(rc.lecture_verdict)}</div><div><strong>الدكتور قال إيه:</strong> ${esc(rc.lecture_evidence||"")}</div><div style="margin-top:4px;color:var(--accent2)"><strong>→ التوصية:</strong> ${esc(rc.final_recommendation||"")}</div></div>`;
+    const sum = st.ls.summary || {};
+    const mHi = (arr, cls, ic) => (arr||[]).filter(x => { const h = normTxt((x.topic||"")+" "+(x.note||"")); return st.kws.some(k => k.length>=4 && h.includes(k)); }).map(x => `<div class="lec-hi-item ${cls}"><strong>${ic} ${esc(x.topic||"")}:</strong> ${esc(x.note||"")}</div>`);
+    const his = [...mHi(sum.verbal_cancellations,"cancel","✂️ ملغي:"), ...mHi(sum.doctor_emphasis,"emph","🔥 تأكيد:"), ...mHi(sum.verbal_corrections_and_extras,"extra","🔄 تصحيح:")].slice(0,4);
+    if (his.length) html += `<div class="lec-hi-box"><strong>⚡ ملاحظات الدكتور في نفس النقطة</strong>${his.join("")}</div>`;
+    html += st.top.length
+      ? st.top.map((s, i) => cardHtml(s, s.matched, i===0, `تطابق: ${s.matched.slice(0,5).join(" • ")}`)).join("")
+      : `<div class="side-box">اضغط <strong>📜 المحاضرة كاملة</strong> أو ابحث بأي كلمة فوق.</div>`;
+  } else {
+    const fns = kw ? st.ls.lecture_files : [st.activeFile];
+    const sn = normTxt(kw); const list = [];
+    for (const fn of fns) {
+      const t = D.lec_trans[fn]; if (!t) continue;
+      for (const s of parseLecSecs(t.md, fn)) if (!kw || s.norm.includes(sn) || s.body.toLowerCase().includes(kw.toLowerCase())) list.push(s);
+    }
+    html = list.length ? list.map(s => cardHtml(s, kw ? [kw] : st.kws.slice(0,6), false, "")).join("") : `<div class="side-box">مفيش نتائج لـ "${esc(kw)}".</div>`;
+  }
+  box.innerHTML = html;
+}
+
+/* Source Text Viewer w/ Auto-Jump */
+function openSrcText(txtKey, qid) {
+  const raw = D.source_texts[txtKey];
+  if (!raw) { toast("Source text not bundled"); return; }
+  const q = findQById(qid);
+  const lines = raw.replace(/\r/g,"").split("\n");
+  let bestIdx = -1, bestSc = -1;
+  if (q) {
+    const mP = String(q.source_num||"").match(/#(\d+)/);
+    const pRe = mP ? new RegExp("(?:#|poll\\s*#?)" + mP[1] + "\\b", "i") : null;
+    const sN = normTxt(q.stem);
+    const sW = [...new Set(sN.split(" ").filter(w => w.length >= 4 && !LEC_STOP.has(w)))];
+    const snip = sN.length >= 18 ? sN.slice(0, 36) : "";
+    for (let i = 0; i < lines.length; i++) {
+      const lnN = normTxt(lines[i]);
+      const wN = normTxt(lines.slice(i, Math.min(lines.length, i+6)).join(" "));
+      let sc = 0;
+      if (pRe && pRe.test(lines[i])) sc += 1000;
+      if (snip && lnN.includes(snip)) sc += 700;
+      for (const w of sW) { if (lnN.includes(w)) sc += 60; if (wN.includes(w)) sc += 25; }
+      if (sc > bestSc) { bestSc = sc; bestIdx = i; }
+    }
+  }
+  document.getElementById("drawerTitle").textContent = `📝 Source: ${txtKey}`;
+  const body = document.getElementById("drawerBody");
+  if (bestIdx >= 0 && bestSc >= 60) {
+    let s = bestIdx; while (s > 0 && bestIdx - s < 4 && lines[s-1].trim()) { s--; if (/^###\s/.test(lines[s].trim())) break; }
+    let e = bestIdx; while (e < lines.length - 1 && e - s < 14 && lines[e+1].trim() && !/^###\s/.test(lines[e+1].trim())) e++;
+    const before = lines.slice(0, s).join("\n"), hit = lines.slice(s, e+1).join("\n"), after = lines.slice(e+1).join("\n");
+    body.innerHTML = `<div style="padding:16px 20px">${before?`<pre style="white-space:pre-wrap;font-family:inherit;font-size:13px">${esc(before)}</pre>`:""}<div id="srcHit" class="src-jump-hit"><div class="src-jump-tag">🎯 Matched ${esc(qid)} • Line ${bestIdx+1}</div><pre style="white-space:pre-wrap;font-family:inherit;font-size:13.5px;margin:0">${esc(hit)}</pre></div>${after?`<pre style="white-space:pre-wrap;font-family:inherit;font-size:13px">${esc(after)}</pre>`:""}</div>`;
+    document.getElementById("drawer").classList.add("open");
+    setTimeout(() => document.getElementById("srcHit")?.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
+  } else {
+    body.innerHTML = `<pre style="padding:16px 20px;white-space:pre-wrap;font-family:inherit;font-size:13px">${esc(raw)}</pre>`;
+    document.getElementById("drawer").classList.add("open");
+    body.scrollTop = 0;
+  }
+}
+
+/* Export / Import (100% Compatible with Master_Board.html!) */
+function downloadJSON() {
+  const blob = new Blob([JSON.stringify(REVIEWS, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "mcq_review_backup.json";
+  a.click();
+  toast("Downloaded mcq_review_backup.json — send it back on WhatsApp/Telegram!");
+}
+function importJSON(ev) {
+  const f = ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try { REVIEWS = { ...REVIEWS, ...JSON.parse(r.result) }; saveReviews(); render(); toast("Merged JSON successfully!"); }
+    catch(e) { toast("Invalid JSON file"); }
+  };
+  r.readAsText(f);
+}
+function copyMD() {
+  const entries = Object.entries(REVIEWS);
+  const flg = entries.filter(([,r]) => r.status === "flagged");
+  const lat = entries.filter(([,r]) => r.status === "later");
+  const app = entries.filter(([,r]) => r.status === "approved").length;
+  let md = `# Colleague MCQ Review Summary\nApproved: ${app} | Flagged: ${flg.length} | Later: ${lat.length}\n\n`;
+  if (flg.length) {
+    md += `## Flagged (${flg.length})\n` + flg.map(([id,r]) => `- **${id}**: ${r.note || "(Flagged)"}`).join("\n") + "\n\n";
+  }
+  if (lat.length) {
+    md += `## Later (${lat.length})\n` + lat.map(([id,r]) => `- **${id}**: ${r.note || "(Later)"}`).join("\n") + "\n";
+  }
+  navigator.clipboard.writeText(md).then(() => toast("Copied summary to clipboard!"));
+}
+
+document.addEventListener("keydown", e => {
+  if (document.getElementById("drawer").classList.contains("open")) {
+    if (e.key === "Escape") closeDrawer();
+    return;
+  }
+  if (document.activeElement && ["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) {
+    if (e.key === "Escape") document.activeElement.blur();
+    return;
+  }
+  if (e.key === "ArrowRight") navCard(1);
+  else if (e.key === "ArrowLeft") navCard(-1);
+  else if (e.key.toLowerCase() === "a") actCard("approved", true);
+  else if (e.key.toLowerCase() === "f") actCard("flagged", false);
+  else if (e.key.toLowerCase() === "l") actCard("later", true);
+});
+
+render();
+</script>
+</body>
+</html>
