@@ -333,12 +333,14 @@ select, .search-inp {
       </div>
       <select id="fKind" onchange="CUR_IDX=0;render()">
         <option value="">All Issue Types</option>
-        <option value="conflict">⚔️ Real Conflicts (36)</option>
-        <option value="wrong">❌ Wrong in Source (16)</option>
-        <option value="oob">🚫 Out of 2026 Book (12)</option>
-        <option value="lecture">🎙️ Lecture Shifts (7)</option>
-        <option value="flaw">🚨 Flawed Options (9)</option>
-        <option value="solved">📖 Solved Unanswered (25)</option>
+        <option value="conflict">⚔️ Real Conflicts</option>
+        <option value="phrasing">🟢 Phrasing Diffs</option>
+        <option value="wrong">❌ Wrong in Source</option>
+        <option value="oob">🚫 Out of 2026 Book</option>
+        <option value="lecture">🎙️ Lecture Shifts</option>
+        <option value="partial">⚠️ Partial / Lecture Extra</option>
+        <option value="flaw">🚨 Flawed Options</option>
+        <option value="solved">📖 Solved (Unanswered)</option>
       </select>
       <select id="fState" onchange="CUR_IDX=0;render()">
         <option value="">All States</option>
@@ -348,7 +350,6 @@ select, .search-inp {
         <option value="later">⏭️ Later</option>
       </select>
       <input class="search-inp" id="fSearch" placeholder="🔍 Search MCQ ID, stem, chapter..." oninput="CUR_IDX=0;render()" />
-      <label class="chk-lbl"><input type="checkbox" id="chkSolved" onchange="CUR_IDX=0;render()" /> +25 Solved (Optional)</label>
     </div>
   </div>
 
@@ -373,7 +374,7 @@ select, .search-inp {
 
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=4065a1a431"></script>
+<script src="data.js?v=15686fa9d5"></script>
 <script>
 const D = window.MCQ_REV_DATA;
 const STORAGE_KEY = "forensic_toxo_2026_master_review_v1";
@@ -581,8 +582,7 @@ function renderSourcePills(sources, qObj) {
 }
 
 function getPool() {
-  const incSolved = document.getElementById("chkSolved").checked || document.getElementById("fKind").value === "solved";
-  return incSolved ? [...D.cards, ...D.solved_cards] : D.cards;
+  return D.cards;
 }
 function getFiltered() {
   const pool = getPool();
@@ -666,18 +666,20 @@ function render() {
   if (subEl) {
     const fC = D.cards.filter(c => c.subj === "Forensic").length;
     const tC = D.cards.filter(c => c.subj === "Toxicology").length;
-    subEl.textContent = `Zero-Clutter 2×2 Grid • ${D.cards.length} Cards (${fC} Forensic + ${tC} Toxo • All 80 Problematic MCQs Included) • Source Scans + 2026 Books + Lectures`;
+    subEl.textContent = `Full Scientific Audit • ${D.cards.length} Cards (${fC} Forensic + ${tC} Toxo • 2×2 Grid, excl. trivial typos) • Source Scans + 2026 Books + Lectures`;
   }
   const fKind = document.getElementById("fKind");
   if (fKind && !window._kindInit) {
     window._kindInit = true;
-    const cnt = k => [...D.cards, ...D.solved_cards].filter(c => c.kind === k).length;
-    fKind.options[1].textContent = `⚔️ Real Conflicts (${cnt('conflict')} groups)`;
-    fKind.options[2].textContent = `❌ Wrong in Source (${cnt('wrong')})`;
-    fKind.options[3].textContent = `🚫 Out of 2026 Book (${cnt('oob')})`;
-    fKind.options[4].textContent = `🎙️ Lecture Shifts (${cnt('lecture')})`;
-    fKind.options[5].textContent = `🚨 Flawed Options (${cnt('flaw')})`;
-    fKind.options[6].textContent = `📖 Solved Unanswered (${cnt('solved')})`;
+    const cnt = k => D.cards.filter(c => c.kind === k).length;
+    fKind.options[1].textContent = `⚔️ Real Conflicts (${cnt('conflict')})`;
+    fKind.options[2].textContent = `🟢 Phrasing Diffs (${cnt('phrasing')})`;
+    fKind.options[3].textContent = `❌ Wrong in Source (${cnt('wrong')})`;
+    fKind.options[4].textContent = `🚫 Out of 2026 Book (${cnt('oob')})`;
+    fKind.options[5].textContent = `🎙️ Lecture Shifts (${cnt('lecture')})`;
+    fKind.options[6].textContent = `⚠️ Partial / Lecture Extra (${cnt('partial')})`;
+    fKind.options[7].textContent = `🚨 Flawed Options (${cnt('flaw')})`;
+    fKind.options[8].textContent = `📖 Solved Unanswered (${cnt('solved')})`;
   }
 
   const scopePool = CUR_SUBJ ? pool.filter(c => c.subj === CUR_SUBJ) : pool;
