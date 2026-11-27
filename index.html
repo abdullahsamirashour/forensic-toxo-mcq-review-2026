@@ -341,6 +341,7 @@ select, .search-inp {
         <option value="partial">⚠️ Partial / Lecture Extra</option>
         <option value="flaw">🚨 Flawed Options</option>
         <option value="solved">📖 Solved (Unanswered)</option>
+        <option value="unver">❓ Incomplete Recalls</option>
       </select>
       <select id="fState" onchange="CUR_IDX=0;render()">
         <option value="">All States</option>
@@ -374,7 +375,7 @@ select, .search-inp {
 
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=15686fa9d5"></script>
+<script src="data.js?v=17fd7c22b7"></script>
 <script>
 const D = window.MCQ_REV_DATA;
 const STORAGE_KEY = "forensic_toxo_2026_master_review_v1";
@@ -680,6 +681,7 @@ function render() {
     fKind.options[6].textContent = `⚠️ Partial / Lecture Extra (${cnt('partial')})`;
     fKind.options[7].textContent = `🚨 Flawed Options (${cnt('flaw')})`;
     fKind.options[8].textContent = `📖 Solved Unanswered (${cnt('solved')})`;
+    fKind.options[9].textContent = `❓ Incomplete Recalls (${cnt('unver')})`;
   }
 
   const scopePool = CUR_SUBJ ? pool.filter(c => c.subj === CUR_SUBJ) : pool;
