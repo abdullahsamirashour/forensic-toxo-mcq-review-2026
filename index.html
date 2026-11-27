@@ -306,7 +306,7 @@ select, .search-inp {
     <span style="font-size:22px">🩺</span>
     <div>
       <h1>MCQ Problem Review — Forensic &amp; Toxicology 2026</h1>
-      <div class="sub">Zero-Clutter Edition • 80 Problematic MCQs (43 Forensic + 37 Toxo) • Original Source Pages + 2026 Books + 2026 Lectures Built-in</div>
+      <div class="sub" id="topSubLine">Zero-Clutter Edition • Multi-Version 2×2 Grid • Original Source Pages + 2026 Books + 2026 Lectures</div>
     </div>
   </div>
   <div class="top-actions">
@@ -455,9 +455,13 @@ function setReview(qid, status, note, forceStatus = false) {
   saveReviews();
 }
 function getCardState(c) {
-  const r1 = REVIEWS[c.primary_id];
-  const r2 = c.peer_id ? REVIEWS[c.peer_id] : null;
-  return { status: (r1 && r1.status) || (r2 && r2.status) || "", note: (r1 && r1.note) || (r2 && r2.note) || "" };
+  let st = "", note = "";
+  for (const id of (c.all_ids || [c.primary_id])) {
+    const r = REVIEWS[id];
+    if (r && r.status && !st) st = r.status;
+    if (r && r.note && !note) note = r.note;
+  }
+  return { status: st, note };
 }
 
 /* Option Highlighting */
@@ -596,7 +600,7 @@ function getFiltered() {
       if (st === "later" && cs !== "later") return false;
     }
     if (q) {
-      const hay = (c.card_id + " " + c.primary_id + " " + c.peer_id + " " + c.chapter + " " + (c.a?.stem||"") + " " + (c.b?.stem||"")).toLowerCase();
+      const hay = (c.card_id + " " + (c.conf_ids||[]).join(" ") + " " + (c.all_ids||[]).join(" ") + " " + c.chapter + " " + (c.sides||[]).map(s => (s.stem||"") + " " + (s.answer||"")).join(" ")).toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -658,6 +662,23 @@ function render() {
   document.getElementById("cntAll").textContent = pool.length;
   document.getElementById("cntFor").textContent = pool.filter(c => c.subj === "Forensic").length;
   document.getElementById("cntTox").textContent = pool.filter(c => c.subj === "Toxicology").length;
+  const subEl = document.getElementById("topSubLine");
+  if (subEl) {
+    const fC = D.cards.filter(c => c.subj === "Forensic").length;
+    const tC = D.cards.filter(c => c.subj === "Toxicology").length;
+    subEl.textContent = `Zero-Clutter 2×2 Grid • ${D.cards.length} Cards (${fC} Forensic + ${tC} Toxo • All 80 Problematic MCQs Included) • Source Scans + 2026 Books + Lectures`;
+  }
+  const fKind = document.getElementById("fKind");
+  if (fKind && !window._kindInit) {
+    window._kindInit = true;
+    const cnt = k => [...D.cards, ...D.solved_cards].filter(c => c.kind === k).length;
+    fKind.options[1].textContent = `⚔️ Real Conflicts (${cnt('conflict')} groups)`;
+    fKind.options[2].textContent = `❌ Wrong in Source (${cnt('wrong')})`;
+    fKind.options[3].textContent = `🚫 Out of 2026 Book (${cnt('oob')})`;
+    fKind.options[4].textContent = `🎙️ Lecture Shifts (${cnt('lecture')})`;
+    fKind.options[5].textContent = `🚨 Flawed Options (${cnt('flaw')})`;
+    fKind.options[6].textContent = `📖 Solved Unanswered (${cnt('solved')})`;
+  }
 
   const scopePool = CUR_SUBJ ? pool.filter(c => c.subj === CUR_SUBJ) : pool;
   let app = 0, flg = 0, lat = 0;
@@ -683,6 +704,7 @@ function render() {
   if (CUR_IDX < 0) CUR_IDX = 0;
 
   const c = list[CUR_IDX];
+  const sides = c.sides || [];
   const st = getCardState(c);
   const borderStyle = st.status === "approved" ? "border-color:var(--green);box-shadow:inset 5px 0 0 var(--green);" :
     (st.status === "flagged" ? "border-color:var(--red);box-shadow:inset 5px 0 0 var(--red);" :
@@ -690,19 +712,22 @@ function render() {
   const decBadge = st.status === "approved" ? `<span class="badge b-green">✅ Approved</span>` :
     (st.status === "flagged" ? `<span class="badge b-red">🚩 Flagged</span>` :
     (st.status === "later" ? `<span class="badge b-amber">⏭️ Later</span>` : `<span class="badge b-gray">⏳ Pending</span>`));
+  const multiBadge = sides.length > 2
+    ? `<span class="badge b-purple">🔗 ${sides.length} Versions (${(c.conf_ids||[]).join(", ")})</span>` : "";
 
-  const primaryAud = (c.a && c.a.audit && c.a.audit.book_answer) ? c.a.audit : ((c.b && c.b.audit) ? c.b.audit : (c.a && c.a.audit));
-  const lecRc = D.lec_rechecks[c.primary_id] || (c.peer_id && D.lec_rechecks[c.peer_id]);
+  const primaryAud = (sides.find(s => s.audit && s.audit.book_answer) || sides.find(s => s.audit) || {}).audit || null;
+  const lecRc = (c.all_ids || []).map(id => D.lec_rechecks[id]).find(Boolean) || null;
   const bookBtns = parseBookPills(primaryAud && primaryAud.book_ref, c.chapter);
   const lecBtn = D.lec_by_chap[c.chapter]
     ? `<button class="btn btn-sm btn-purple" onclick="openLec('${c.primary_id}')">🎙️ المحاضرة (2026)</button>` : "";
   const refBtns = `${bookBtns} ${lecBtn}`;
 
   const kindCls = c.kind === "conflict" || c.kind === "wrong" ? "v-red" : (c.kind === "lecture" ? "v-purple" : "v-amber");
-  const fullNotes = [
-    c.a && c.a.audit ? `${c.a.id}: ${c.a.audit.audit_note}` : "",
-    c.b && c.b.audit ? `${c.b.id}: ${c.b.audit.audit_note}` : ""
-  ].filter(Boolean).join("\n\n");
+  const fullNotes = sides.filter(s => s.audit && s.audit.audit_note).map(s => `${s.id}: ${s.audit.audit_note}`).join("\n\n");
+
+  const sidesHtml = sides.length > 1
+    ? `<div class="split-2">${sides.map((s, idx) => renderSideBox(s, sides.length > 2 ? `Version ${idx + 1}` : (idx === 0 ? "Side A" : "Side B"), primaryAud && primaryAud.book_answer, false)).join("")}</div>`
+    : renderSideBox(sides[0], "Question", primaryAud && primaryAud.book_answer, true);
 
   stage.innerHTML = `
     <div class="qcard" style="${borderStyle}">
@@ -710,11 +735,12 @@ function render() {
         <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
           <strong style="font-size:15.5px">${esc(c.card_id)}</strong>
           ${decBadge}
+          ${multiBadge}
           <span class="badge ${c.kind==='conflict'||c.kind==='wrong'?'b-red':(c.kind==='lecture'?'b-purple':'b-amber')}">${c.kind_label}</span>
           <span class="badge b-blue">${esc(c.chapter)}</span>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn btn-sm ${st.status==='approved'?'btn-green':''}" onclick="actCard('approved',false)">${st.status==='approved'?'✅ Approved':'👍 Approve'}</button>
+          <button class="btn btn-sm ${st.status==='approved'?'btn-green':''}" onclick="actCard('approved',false)">${st.status==='approved'?'✅ Approved':(sides.length>2?'👍 Approve All':'👍 Approve')}</button>
           <button class="btn btn-sm ${st.status==='flagged'?'btn-red':''}" onclick="actCard('flagged',false)">${st.status==='flagged'?'🚩 Flagged':'🚩 Flag'}</button>
           <button class="btn btn-sm ${st.status==='later'?'btn-amber':''}" onclick="actCard('later',false)">⏭️ Later</button>
         </div>
@@ -731,13 +757,10 @@ function render() {
         <div class="verdict-ans">✅ ${renderRich(primaryAud.book_answer || "(See explanation below)")}</div>
         <div class="verdict-why">${esc(shortSent(primaryAud.audit_note, 300))}</div>
         ${lecRc ? `<div style="margin-top:7px;padding:7px 10px;background:var(--purple-bg);border-radius:8px;font-size:13px">${lecVerdictBadge(lecRc.lecture_verdict)} <strong>Doctor 2026:</strong> ${esc(shortSent(lecRc.final_recommendation || lecRc.lecture_evidence, 240))}</div>` : ""}
-        ${fullNotes.length > 300 ? `<details style="margin-top:6px"><summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--accent2)">▸ Show full detailed explanation</summary><div style="margin-top:5px;font-size:13px;color:var(--muted);white-space:pre-wrap">${esc(fullNotes)}</div></details>` : ""}
+        ${fullNotes.length > 300 ? `<details style="margin-top:6px"><summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--accent2)">▸ Show full detailed explanation (${sides.length} version${sides.length>1?'s':''})</summary><div style="margin-top:5px;font-size:13px;color:var(--muted);white-space:pre-wrap">${esc(fullNotes)}</div></details>` : ""}
       </div>` : ""}
 
-      ${c.kind === "conflict"
-        ? `<div class="split-2">${renderSideBox(c.a, "Side A", primaryAud && primaryAud.book_answer, false)}${renderSideBox(c.b, "Side B", primaryAud && primaryAud.book_answer, false)}</div>`
-        : renderSideBox(c.a, "Question", primaryAud && primaryAud.book_answer, true)
-      }
+      ${sidesHtml}
 
       <div class="note-row">
         <input type="text" id="cardNoteInp" value="${esc(st.note)}" placeholder="✍️ اكتب ملاحظتك هنا لو عايز تغيّر الحكم أو تشيل السؤال (بيتحفظ تلقائياً)..." onchange="saveCardNote(this.value)" />
@@ -752,7 +775,7 @@ function render() {
         <button class="btn" ${CUR_IDX>=list.length-1?"disabled":""} onclick="navCard(1)">Next ➡️</button>
       </div>
       <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
-        <button class="btn btn-green" onclick="actCard('approved',true)">✅ Approve &amp; Next</button>
+        <button class="btn btn-green" onclick="actCard('approved',true)">✅ ${sides.length>2?`Approve All (${sides.length}) &amp; Next`:'Approve &amp; Next'}</button>
         <button class="btn btn-amber" onclick="actCard('later',true)">⏭️ Later &amp; Next</button>
         <button class="btn btn-red" onclick="actCard('flagged',false)">🚩 Flag (Stay to add note)</button>
       </div>
@@ -762,19 +785,18 @@ function render() {
 function navCard(delta) { CUR_IDX += delta; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function actCard(status, autoNext) {
   const list = getFiltered(); const c = list[CUR_IDX]; if (!c) return;
+  const ids = c.all_ids || [c.primary_id];
   if (autoNext) {
-    setReview(c.primary_id, status, undefined, true);
-    if (c.peer_id) setReview(c.peer_id, status, undefined, true);
+    for (const id of ids) setReview(id, status, undefined, true);
     if (document.getElementById("fState").value !== "pending") CUR_IDX++;
     render(); window.scrollTo({ top: 0, behavior: "smooth" });
-    toast(`${c.primary_id} → ${status} • Next`);
+    toast(`${ids.length > 1 ? ids.length + ' versions' : c.primary_id} → ${status} • Next`);
   } else {
     const cur = getCardState(c).status; const nxt = (cur === status) ? "" : status;
-    setReview(c.primary_id, nxt, undefined, true);
-    if (c.peer_id && REVIEWS[c.peer_id]) setReview(c.peer_id, nxt, undefined, true);
+    for (const id of ids) setReview(id, nxt, undefined, true);
     render();
     if (nxt === "flagged") setTimeout(() => document.getElementById("cardNoteInp")?.focus(), 40);
-    toast(nxt ? `${c.primary_id} marked ${nxt}` : `Cleared ${c.primary_id}`);
+    toast(nxt ? `${ids.length > 1 ? ids.length + ' versions' : c.primary_id} marked ${nxt}` : `Cleared ${c.primary_id}`);
   }
 }
 function saveCardNote(val) {
@@ -1017,8 +1039,7 @@ function fmtLecBody(body, kws) {
 let _LEC_ST = null;
 function findQById(qid) {
   for (const c of [...D.cards, ...D.solved_cards]) {
-    if (c.a && c.a.id === qid) return c.a;
-    if (c.b && c.b.id === qid) return c.b;
+    for (const s of (c.sides || [])) if (s && s.id === qid) return s;
   }
   return null;
 }
