@@ -232,17 +232,46 @@ select, .search-inp {
 .poll-head { font-size: 12px; font-weight: 800; color: var(--accent2); margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; }
 .poll-ans { margin-top: 6px; padding: 5px 9px; border-radius: 7px; background: var(--green-bg); color: var(--green); font-weight: 700; font-size: 13px; }
 
-/* Formatted RTL Lecture Cards */
-.lec-wrap { padding: 14px 16px 28px; display: flex; flex-direction: column; gap: 12px; }
-.lec-q-ctx { background: var(--bg3); border: 1px solid var(--border); border-left: 4px solid var(--accent2); border-radius: 10px; padding: 10px 14px; font-size: 13px; }
-.lec-verdict-box { background: var(--purple-bg); border: 1.5px solid var(--purple); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; line-height: 1.65; }
-.lec-hi-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; }
-.lec-hi-item { padding: 7px 10px; border-radius: 8px; margin-top: 6px; font-size: 13px; line-height: 1.6; background: var(--bg2); border-left: 3.5px solid var(--accent2); }
+/* Unified Clean Single-Card Lecture Reader */
+.lec-wrap { padding: 14px 18px 28px; display: flex; flex-direction: column; gap: 12px; }
+.lec-unified {
+  background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+  overflow: hidden; box-shadow: var(--shadow);
+}
+.lec-u-head {
+  background: linear-gradient(135deg, rgba(124,58,237,0.10), rgba(37,99,235,0.08));
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lec-u-verdict {
+  padding: 11px 16px; background: var(--purple-bg); border-bottom: 1px solid var(--border);
+  font-size: 13.5px; line-height: 1.65;
+}
+.lec-u-notes {
+  padding: 10px 16px; background: var(--bg2); border-bottom: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.lec-hi-item { padding: 6px 10px; border-radius: 7px; font-size: 13px; line-height: 1.55; background: var(--card); border-left: 3.5px solid var(--accent2); }
 .lec-hi-item.cancel { border-left-color: var(--amber); background: var(--amber-bg); }
 .lec-hi-item.emph { border-left-color: var(--red); background: var(--red-bg); }
 .lec-hi-item.extra { border-left-color: var(--cyan); background: var(--cyan-bg); }
+.lec-u-body { padding: 14px 18px 18px; }
+.lec-u-sec-lbl {
+  font-size: 12px; font-weight: 800; color: var(--purple);
+  margin: 12px 0 6px; padding: 3px 9px; border-radius: 6px; background: var(--purple-bg);
+  display: inline-block; direction: auto; unicode-bidi: plaintext;
+}
+.lec-u-sec-lbl:first-child { margin-top: 0; }
+.lec-u-excerpt {
+  padding: 8px 12px; margin-bottom: 8px; border-radius: 9px;
+  background: var(--bg2); border-inline-start: 3.5px solid var(--accent);
+  font-size: 14.5px; line-height: 1.85; direction: auto; unicode-bidi: plaintext; text-align: start;
+}
+.lec-u-foot {
+  padding: 10px 16px; background: var(--bg2); border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+}
 .lec-sec-card { background: var(--card); border: 1.2px solid var(--border); border-radius: 12px; overflow: hidden; }
-.lec-sec-card.top-match { border-color: var(--purple); box-shadow: 0 3px 12px rgba(124,58,237,0.12); }
 .lec-sec-head { background: var(--bg3); padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .lec-sec-title { font-size: 14.5px; font-weight: 800; direction: auto; unicode-bidi: plaintext; }
 .lec-sec-body { padding: 14px 16px; font-size: 14.5px; line-height: 1.85; }
@@ -253,8 +282,6 @@ select, .search-inp {
 .lec-ul { margin: 4px 0 10px; padding-inline-start: 22px; direction: auto; unicode-bidi: plaintext; text-align: start; }
 .lec-ul li { margin-bottom: 5px; }
 .lec-kw { background: rgba(245,158,11,0.32); padding: 1px 4px; border-radius: 4px; font-weight: 700; border-bottom: 1.5px solid #d97706; }
-.lec-kw-bar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 6px; }
-.lec-kw-chip { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); cursor: pointer; }
 
 /* Fullscreen Image Zoom Lightbox */
 .lightbox {
@@ -903,14 +930,50 @@ function parseLecSecs(md, fn) {
     const tr = ln.trim();
     if (tr.startsWith("<!--") || tr.includes("@ASU_transcribe_bot") || tr.startsWith("> **تفريغ**")) continue;
     if (/^#\s+/.test(tr) && !tr.startsWith("##")) continue;
-    if (/^##\s+محتويات المحاضرة/.test(tr)) { skipToc = true; continue; }
+    if (/^##\s+(?:محتويات المحاضرة|فهرس المحتويات)/.test(tr)) { skipToc = true; continue; }
     if (skipToc) { if (/^##\s+/.test(tr)) skipToc = false; else continue; }
+    if (/^[-*]\s+\[.+\]\(#.+\)$/.test(tr)) continue;
     const hm = tr.match(/^(#{2,3})\s+(.+)$/);
     if (hm) { flush(); if (hm[1].length === 2) { curP = hm[2].trim(); curT = curP; } else curT = hm[2].trim(); continue; }
     buf.push(ln);
   }
   flush(); _LSEC_CACHE[fn] = secs; return secs;
 }
+
+const _LBLK_CACHE = {};
+function parseLecCleanBlocks(md, fn) {
+  if (_LBLK_CACHE[fn]) return _LBLK_CACHE[fn];
+  const lines = String(md || "").replace(/\r/g, "").split("\n");
+  const blocks = []; let secTitle = fn.replace(/\.md$/i,""), buf = [], skipToc = false;
+  const flush = () => {
+    const cleaned = [];
+    for (const rawL of buf) {
+      let t = rawL.trim();
+      if (!t || t === "---" || /^\[Speaker/i.test(t) || /^[-*]\s+\[.+\]\(#.+\)$/.test(t)) continue;
+      if (t.length < 20 && /^(?:طيب|تمام|صح|ماشي|أيوة|لأ|بص|يعني|أوكي|اه|آه)[\s؟!.\،]*$/i.test(t)) continue;
+      t = t.replace(/^>\s*/, "").replace(/^[-*+]\s+/, "• ");
+      cleaned.push(t);
+    }
+    if (cleaned.length) {
+      const txt = cleaned.join(" ").replace(/\s+/g, " ").trim();
+      if (txt.length >= 28) blocks.push({ file: fn, sec: secTitle, text: txt, norm: normTxt(secTitle + " " + txt), secNorm: normTxt(secTitle) });
+    }
+    buf = [];
+  };
+  for (const ln of lines) {
+    const tr = ln.trim();
+    if (tr.startsWith("<!--") || tr.includes("@ASU_transcribe_bot") || tr.startsWith("> **تفريغ**")) continue;
+    if (/^#\s+/.test(tr) && !tr.startsWith("##")) continue;
+    if (/^##\s+(?:محتويات المحاضرة|فهرس المحتويات)/.test(tr)) { skipToc = true; continue; }
+    if (skipToc) { if (/^##\s+/.test(tr)) skipToc = false; else continue; }
+    const hm = tr.match(/^#{2,4}\s+(.+)$/);
+    if (hm) { flush(); secTitle = hm[1].trim(); continue; }
+    if (!tr) { flush(); continue; }
+    buf.push(ln);
+  }
+  flush(); _LBLK_CACHE[fn] = blocks; return blocks;
+}
+
 function fmtLecInl(txt, kws) {
   let out = formatInlineMd(txt);
   const ck = (kws || []).filter(k => k && k.length >= 3).sort((a,b) => b.length - a.length).slice(0, 12);
@@ -968,28 +1031,41 @@ function openLec(qid) {
   const uniq = [...new Set(toks)].sort((a,b) => (stemSet.has(b)?10:0) - (stemSet.has(a)?10:0));
   const kws = [];
   for (const w of uniq.slice(0, 12)) { kws.push(w); if (LEC_SYN[w]) for (const s of LEC_SYN[w]) if (!kws.includes(s)) kws.push(s); }
-  const scored = [];
+
+  // Extract ONLY the laser-relevant clean doctor paragraphs/bullets (zero classroom chatter!)
+  const hits = [];
   for (const fn of ls.lecture_files) {
     const t = D.lec_trans[fn]; if (!t) continue;
-    for (const s of parseLecSecs(t.md, fn)) {
-      let sc = 0, m = [];
-      for (const kw of kws) { if (s.titleNorm.includes(kw)) { sc += 90; m.push(kw); } else if (s.norm.includes(kw)) { sc += 30; m.push(kw); } }
-      if (sc > 0) scored.push({ ...s, sc, matched: [...new Set(m)] });
+    for (const b of parseLecCleanBlocks(t.md, fn)) {
+      const matched = [...new Set(kws.filter(kw => b.norm.includes(kw)))];
+      if (matched.length >= 2 || (matched.length === 1 && matched[0].length >= 6)) {
+        const sc = matched.length * 40 + matched.filter(k => b.secNorm.includes(k)).length * 20;
+        hits.push({ ...b, sc, matched });
+      }
     }
   }
-  scored.sort((a,b) => b.sc - a.sc);
-  _LEC_ST = { qid, q, ls, kws, top: scored.slice(0, 4), mode: "rel", activeFile: ls.lecture_files[0], search: "" };
-  document.getElementById("drawerTitle").textContent = `🎙️ المحاضرة بتقول إيه؟ — ${qid}`;
+  hits.sort((a,b) => b.sc - a.sc);
+  // Deduplicate near-identical excerpts and keep top 5 cleanest doctor excerpts
+  const picked = [];
+  for (const h of hits) {
+    if (picked.some(p => p.text.slice(0, 60) === h.text.slice(0, 60))) continue;
+    picked.push(h);
+    if (picked.length >= 5) break;
+  }
+
+  _LEC_ST = { qid, q, ls, kws, excerpts: picked, mode: "clean", activeFile: ls.lecture_files[0], search: "" };
+  document.getElementById("drawerTitle").textContent = `🎙️ كلام المحاضرة — ${qid}`;
   renderLecDrawer();
   document.getElementById("drawer").classList.add("open");
 }
 function setLecMode(m, fn) { if (!_LEC_ST) return; _LEC_ST.mode = m; if (fn) _LEC_ST.activeFile = fn; renderLecDrawer(); document.getElementById("drawerBody").scrollTop = 0; }
 function renderLecDrawer() {
   const st = _LEC_ST; if (!st) return;
-  const fSel = st.ls.lecture_files.length > 1 ? `<select onchange="setLecMode('full',this.value)" style="max-width:210px">${st.ls.lecture_files.map(fn => `<option value="${esc(fn)}" ${fn===st.activeFile?'selected':''}>🎙️ ${esc(fn.replace(/\.md$/,''))}</option>`).join("")}</select>` : "";
+  const fSel = (st.mode === "full" && st.ls.lecture_files.length > 1)
+    ? `<select onchange="setLecMode('full',this.value)" style="max-width:210px">${st.ls.lecture_files.map(fn => `<option value="${esc(fn)}" ${fn===st.activeFile?'selected':''}>🎙️ ${esc(fn.replace(/\.md$/,''))}</option>`).join("")}</select>` : "";
   document.getElementById("drawerBody").innerHTML = `
     <div class="src-toolbar">
-      <button class="btn btn-sm ${st.mode==='rel'?'btn-primary':''}" onclick="setLecMode('rel')">🎯 المرتبط بالسؤال (${st.top.length})</button>
+      <button class="btn btn-sm ${st.mode==='clean'?'btn-primary':''}" onclick="setLecMode('clean')">🎯 الخلاصة المرتبطة فقط</button>
       <button class="btn btn-sm ${st.mode==='full'?'btn-primary':''}" onclick="setLecMode('full')">📜 المحاضرة كاملة</button>
       ${fSel}
       <input type="text" id="lecSearchInp" value="${esc(st.search)}" placeholder="🔍 ابحث في المحاضرة..." oninput="_LEC_ST.search=this.value;renderLecDrawerBody()" />
@@ -1000,28 +1076,51 @@ function renderLecDrawer() {
 function renderLecDrawerBody() {
   const st = _LEC_ST; const box = document.getElementById("lecDynBody"); if (!st || !box) return;
   const kw = (st.search || "").trim();
-  const cardHtml = (sec, hls, isTop, mLbl) => `
-    <div class="lec-sec-card ${isTop?'top-match':''}">
-      <div class="lec-sec-head">
-        <div>
-          <div class="lec-sec-title">${isTop?'🎯 ':'📌 '}${esc(sec.fullTitle)}</div>
-          <div style="font-size:11.5px;color:var(--muted)">🎙️ ${esc(sec.file.replace(/\.md$/,''))} ${mLbl ? `• <strong style="color:var(--purple)">${esc(mLbl)}</strong>` : ""}</div>
-        </div>
-      </div>
-      <div class="lec-sec-body">${fmtLecBody(sec.body, hls)}</div>
-    </div>`;
-  let html = "";
-  if (st.mode === "rel" && !kw) {
-    html += `<div class="lec-q-ctx"><strong>❓ ${esc(st.qid)}:</strong> ${esc(shortSent(st.q.stem, 220))}${st.kws.length ? `<div class="lec-kw-bar">${st.kws.slice(0,8).map(k => `<span class="lec-kw-chip" onclick="document.getElementById('lecSearchInp').value='${esc(k)}';_LEC_ST.search='${esc(k)}';renderLecDrawerBody()">${esc(k)}</span>`).join("")}</div>` : ""}</div>`;
+  if (st.mode === "clean" && !kw) {
     const rc = D.lec_rechecks[st.qid];
-    if (rc) html += `<div class="lec-verdict-box"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:5px"><strong style="color:var(--purple)">🎓 خلاصة مراجعة المحاضرة</strong>${lecVerdictBadge(rc.lecture_verdict)}</div><div><strong>الدكتور قال إيه:</strong> ${esc(rc.lecture_evidence||"")}</div><div style="margin-top:4px;color:var(--accent2)"><strong>→ التوصية:</strong> ${esc(rc.final_recommendation||"")}</div></div>`;
     const sum = st.ls.summary || {};
     const mHi = (arr, cls, ic) => (arr||[]).filter(x => { const h = normTxt((x.topic||"")+" "+(x.note||"")); return st.kws.some(k => k.length>=4 && h.includes(k)); }).map(x => `<div class="lec-hi-item ${cls}"><strong>${ic} ${esc(x.topic||"")}:</strong> ${esc(x.note||"")}</div>`);
-    const his = [...mHi(sum.verbal_cancellations,"cancel","✂️ ملغي:"), ...mHi(sum.doctor_emphasis,"emph","🔥 تأكيد:"), ...mHi(sum.verbal_corrections_and_extras,"extra","🔄 تصحيح:")].slice(0,4);
-    if (his.length) html += `<div class="lec-hi-box"><strong>⚡ ملاحظات الدكتور في نفس النقطة</strong>${his.join("")}</div>`;
-    html += st.top.length
-      ? st.top.map((s, i) => cardHtml(s, s.matched, i===0, `تطابق: ${s.matched.slice(0,5).join(" • ")}`)).join("")
-      : `<div class="side-box">اضغط <strong>📜 المحاضرة كاملة</strong> أو ابحث بأي كلمة فوق.</div>`;
+    const his = [...mHi(sum.verbal_cancellations,"cancel","✂️ ملغي:"), ...mHi(sum.doctor_emphasis,"emph","🔥 تأكيد:"), ...mHi(sum.verbal_corrections_and_extras,"extra","🔄 تصحيح:")].slice(0, 4);
+
+    // Group the surgical excerpts cleanly by section inside ONE unified card
+    const bySec = [];
+    const secMap = {};
+    for (const ex of st.excerpts) {
+      const k = ex.sec;
+      if (!secMap[k]) { secMap[k] = { sec: k, items: [] }; bySec.push(secMap[k]); }
+      secMap[k].items.push(ex);
+    }
+    const excerptsHtml = bySec.length
+      ? bySec.map(g => `
+          <div class="lec-u-sec-lbl">📌 ${esc(g.sec)}</div>
+          ${g.items.map(ex => `<div class="lec-u-excerpt">${fmtLecInl(ex.text, ex.matched)}</div>`).join("")}
+        `).join("")
+      : `<div style="color:var(--muted);font-size:13.5px;padding:8px 0">مفيش نص مباشر في التفريغ بنفس الكلمات — جرب البحث فوق أو افتح المحاضرة كاملة.</div>`;
+
+    box.innerHTML = `
+      <div class="lec-unified">
+        <div class="lec-u-head">
+          <div>
+            <strong style="font-size:14.5px">🎙️ اللي اتقال في المحاضرة في النقطة دي</strong>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px">${esc(st.ls.label)} • ${esc(st.qid)}</div>
+          </div>
+          ${rc ? lecVerdictBadge(rc.lecture_verdict) : `<span class="badge b-purple">2026 Lecture</span>`}
+        </div>
+        ${rc ? `
+          <div class="lec-u-verdict">
+            <div><strong>🎓 خلاصة الدكتور:</strong> ${esc(rc.lecture_evidence || "")}</div>
+            <div style="margin-top:4px;color:var(--accent2)"><strong>→ القرار:</strong> ${esc(rc.final_recommendation || "")}</div>
+          </div>` : ""}
+        ${his.length ? `<div class="lec-u-notes">${his.join("")}</div>` : ""}
+        <div class="lec-u-body">
+          <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px">💬 كلام الدكتور المرتبط بالسؤال فقط (متجمع ومفلتر بدون حشو):</div>
+          ${excerptsHtml}
+        </div>
+        <div class="lec-u-foot">
+          <span style="font-size:11.5px;color:var(--muted)">المصدر: ${st.ls.lecture_files.map(f => esc(f.replace(/\.md$/,''))).join(" • ")}</span>
+          <button class="btn btn-sm" onclick="setLecMode('full')">📜 عرض المحاضرة كاملة</button>
+        </div>
+      </div>`;
   } else {
     const fns = kw ? st.ls.lecture_files : [st.activeFile];
     const sn = normTxt(kw); const list = [];
@@ -1029,9 +1128,10 @@ function renderLecDrawerBody() {
       const t = D.lec_trans[fn]; if (!t) continue;
       for (const s of parseLecSecs(t.md, fn)) if (!kw || s.norm.includes(sn) || s.body.toLowerCase().includes(kw.toLowerCase())) list.push(s);
     }
-    html = list.length ? list.map(s => cardHtml(s, kw ? [kw] : st.kws.slice(0,6), false, "")).join("") : `<div class="side-box">مفيش نتائج لـ "${esc(kw)}".</div>`;
+    box.innerHTML = list.length
+      ? list.map(s => `<div class="lec-sec-card"><div class="lec-sec-head"><div class="lec-sec-title">📌 ${esc(s.fullTitle)}</div></div><div class="lec-sec-body">${fmtLecBody(s.body, kw ? [kw] : st.kws.slice(0,6))}</div></div>`).join("")
+      : `<div class="side-box">مفيش نتائج لـ "${esc(kw)}".</div>`;
   }
-  box.innerHTML = html;
 }
 
 /* ==================== DRAWER 4: FORMATTED TELEGRAM POLL CARDS w/ AUTO-JUMP ==================== */
